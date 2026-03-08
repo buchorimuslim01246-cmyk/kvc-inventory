@@ -1,21 +1,19 @@
-import { getLowStockVariants, getOutOfStockVariants, mockProducts } from "@/lib/mock-data";
+import { getLowStockProducts, getOutOfStockProducts } from "@/lib/mock-data";
 import { AlertTriangle, XCircle } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 
 export default function LowStockTable() {
-  const lowStock = getLowStockVariants();
-  const outOfStock = getOutOfStockVariants();
-  const alerts = [
-    ...outOfStock.map((v) => ({ ...v, type: "out" as const })),
-    ...lowStock.map((v) => ({ ...v, type: "low" as const })),
+  const low = getLowStockProducts();
+  const out = getOutOfStockProducts();
+  const all = [
+    ...out.map((p) => ({ ...p, type: "out" as const })),
+    ...low.map((p) => ({ ...p, type: "low" as const })),
   ];
 
-  const findProductName = (variantId: string) =>
-    mockProducts.find((p) => p.variants.some((v) => v.id === variantId))?.name ?? "-";
-
-  if (alerts.length === 0) {
+  if (all.length === 0) {
     return (
       <div className="text-center py-8 text-muted-foreground text-sm">
-        Semua stok aman 👍
+        Semua item stoknya aman 👍
       </div>
     );
   }
@@ -24,18 +22,19 @@ export default function LowStockTable() {
     <div className="overflow-x-auto">
       <table className="w-full text-sm">
         <thead>
-          <tr className="border-b border-border">
-            <th className="text-left py-2.5 px-3 font-medium text-muted-foreground">Status</th>
-            <th className="text-left py-2.5 px-3 font-medium text-muted-foreground">Produk</th>
-            <th className="text-left py-2.5 px-3 font-medium text-muted-foreground">Varian</th>
-            <th className="text-right py-2.5 px-3 font-medium text-muted-foreground">Stok</th>
+          <tr className="border-b border-border bg-muted/40">
+            <th className="text-left py-3 px-4 font-medium text-muted-foreground">Status</th>
+            <th className="text-left py-3 px-4 font-medium text-muted-foreground">Item</th>
+            <th className="text-left py-3 px-4 font-medium text-muted-foreground">SKU</th>
+            <th className="text-center py-3 px-4 font-medium text-muted-foreground">Unit</th>
+            <th className="text-right py-3 px-4 font-medium text-muted-foreground">Stok</th>
           </tr>
         </thead>
         <tbody>
-          {alerts.map((item) => (
-            <tr key={item.id} className="border-b border-border/50 last:border-0">
-              <td className="py-2.5 px-3">
-                {item.type === "out" ? (
+          {all.map((p) => (
+            <tr key={p.id} className="border-b border-border/50 last:border-0">
+              <td className="py-3 px-4">
+                {p.type === "out" ? (
                   <span className="inline-flex items-center gap-1 text-xs font-medium text-destructive">
                     <XCircle className="h-3.5 w-3.5" /> Habis
                   </span>
@@ -45,12 +44,15 @@ export default function LowStockTable() {
                   </span>
                 )}
               </td>
-              <td className="py-2.5 px-3 font-medium text-foreground">{findProductName(item.id)}</td>
-              <td className="py-2.5 px-3 text-muted-foreground">
-                {item.color} — {item.size}
-              </td>
-              <td className="py-2.5 px-3 text-right font-semibold">
-                {item.stockQuantity}
+              <td className="py-3 px-4 font-medium text-foreground">{p.alias}</td>
+              <td className="py-3 px-4 font-mono text-xs text-muted-foreground">{p.sku}</td>
+              <td className="py-3 px-4 text-center text-muted-foreground">{p.unit}</td>
+              <td className="py-3 px-4 text-right font-semibold">
+                {p.stockBalance === 0 ? (
+                  <span className="text-destructive">0</span>
+                ) : (
+                  <span className="text-warning">{p.stockBalance}</span>
+                )}
               </td>
             </tr>
           ))}
