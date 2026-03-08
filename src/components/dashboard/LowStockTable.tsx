@@ -1,10 +1,11 @@
-import { getLowStockProducts, getOutOfStockProducts } from "@/lib/mock-data";
+import { useProducts } from "@/lib/store";
 import { AlertTriangle, XCircle } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 
 export default function LowStockTable() {
-  const low = getLowStockProducts();
-  const out = getOutOfStockProducts();
+  const [products] = useProducts();
+  const low = products.filter((p) => p.stockBalance > 0 && p.stockBalance <= 5);
+  const out = products.filter((p) => p.stockBalance === 0);
   const all = [
     ...out.map((p) => ({ ...p, type: "out" as const })),
     ...low.map((p) => ({ ...p, type: "low" as const })),

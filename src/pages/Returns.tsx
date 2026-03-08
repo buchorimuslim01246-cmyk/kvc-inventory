@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import AppLayout from "@/components/layout/AppLayout";
-import { mockReturns, getReturnTotal, getReturnTotalQty, type ReturnOrder, type ReturnStatus } from "@/lib/return-data";
+import { getReturnTotal, getReturnTotalQty, type ReturnOrder, type ReturnStatus } from "@/lib/return-data";
 import { formatRupiah } from "@/lib/mock-data";
+import { useReturns } from "@/lib/store";
 import { Search, ChevronRight, RotateCcw, FileText, Loader2, CheckCircle2, XCircle, Plus } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -20,7 +21,7 @@ const statusConfig: Record<ReturnStatus, { label: string; className: string; ico
 export default function Returns() {
   const [search, setSearch] = useState("");
   const [tab, setTab] = useState("all");
-  const [returns, setReturns] = useState<ReturnOrder[]>(mockReturns);
+  const [returns, setReturns] = useReturns();
   const [showAdd, setShowAdd] = useState(false);
 
   const filtered = returns.filter((r) => {

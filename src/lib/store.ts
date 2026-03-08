@@ -1,0 +1,128 @@
+import { useSyncExternalStore, useCallback } from "react";
+import { mockProducts, mockSuppliers, mockCustomers, mockInboundOrders, mockDeliveryOrders, mockOpnameSessions, type Product, type Supplier, type Customer, type InboundOrder, type DeliveryOrder, type OpnameSession } from "./mock-data";
+import { mockReturns, type ReturnOrder } from "./return-data";
+import { mockTransfers, mockAdjustments, type StockTransfer, type StockAdjustment } from "./transfer-data";
+import { mockWarehouses, type Warehouse } from "./warehouse-data";
+
+// ---- Generic localStorage store with event-based reactivity ----
+
+type StoreKey = "products" | "suppliers" | "customers" | "inboundOrders" | "deliveryOrders" | "opnameSessions" | "returns" | "transfers" | "adjustments" | "warehouses";
+
+const STORAGE_PREFIX = "kvc_";
+
+const seeds: Record<StoreKey, unknown[]> = {
+  products: mockProducts,
+  suppliers: mockSuppliers,
+  customers: mockCustomers,
+  inboundOrders: mockInboundOrders,
+  deliveryOrders: mockDeliveryOrders,
+  opnameSessions: mockOpnameSessions,
+  returns: mockReturns,
+  transfers: mockTransfers,
+  adjustments: mockAdjustments,
+  warehouses: mockWarehouses,
+};
+
+// In-memory cache to avoid repeated JSON.parse
+const cache = new Map<StoreKey, unknown[]>();
+const listeners = new Map<StoreKey, Set<() => void>>();
+
+function getKey(key: StoreKey): string {
+  return STORAGE_PREFIX + key;
+}
+
+function getListeners(key: StoreKey): Set<() => void> {
+  let set = listeners.get(key);
+  if (!set) {
+    set = new Set();
+    listeners.set(key, set);
+  }
+  return set;
+}
+
+function notify(key: StoreKey) {
+  getListeners(key).forEach((fn) => fn());
+}
+
+function read<T>(key: StoreKey): T[] {
+  if (cache.has(key)) return cache.get(key) as T[];
+
+  const raw = localStorage.getItem(getKey(key));
+  if (raw) {
+    try {
+      const parsed = JSON.parse(raw) as T[];
+      cache.set(key, parsed);
+      return parsed;
+    } catch {
+      // fall through to seed
+    }
+  }
+
+  // Seed from mock data
+  const seed = seeds[key] as T[];
+  cache.set(key, seed);
+  localStorage.setItem(getKey(key), JSON.stringify(seed));
+  return seed;
+}
+
+function write<T>(key: StoreKey, data: T[]) {
+  cache.set(key, data);
+  localStorage.setItem(getKey(key), JSON.stringify(data));
+  notify(key);
+}
+
+// ---- React hook ----
+
+export function useStore<T>(key: StoreKey): [T[], (updater: T[] | ((prev: T[]) => T[])) => void] {
+  const subscribe = useCallback(
+    (cb: () => void) => {
+      const set = getListeners(key);
+      set.add(cb);
+      return () => { set.delete(cb); };
+    },
+    [key]
+  );
+
+  const getSnapshot = useCallback(() => {
+    return read<T>(key);
+  }, [key]);
+
+  const data = useSyncExternalStore(subscribe, getSnapshot);
+
+  const setData = useCallback(
+    (updater: T[] | ((prev: T[]) => T[])) => {
+      const current = read<T>(key);
+      const next = typeof updater === "function" ? (updater as (prev: T[]) => T[])(current) : updater;
+      write(key, next);
+    },
+    [key]
+  );
+
+  return [data, setData];
+}
+
+// ---- Typed convenience hooks ----
+
+export function useProducts() { return useStore<Product>("products"); }
+export function useSuppliers() { return useStore<Supplier>("suppliers"); }
+export function useCustomers() { return useStore<Customer>("customers"); }
+export function useInboundOrders() { return useStore<InboundOrder>("inboundOrders"); }
+export function useDeliveryOrders() { return useStore<DeliveryOrder>("deliveryOrders"); }
+export function useOpnameSessions() { return useStore<OpnameSession>("opnameSessions"); }
+export function useReturns() { return useStore<ReturnOrder>("returns"); }
+export function useTransfers() { return useStore<StockTransfer>("transfers"); }
+export function useAdjustments() { return useStore<StockAdjustment>("adjustments"); }
+export function useWarehouses() { return useStore<Warehouse>("warehouses"); }
+
+// ---- Read-only (non-hook) getters for use outside React ----
+
+export function getProducts() { return read<Product>("products"); }
+export function getSuppliers() { return read<Supplier>("suppliers"); }
+export function getCustomers() { return read<Customer>("customers"); }
+export function getInboundOrders() { return read<InboundOrder>("inboundOrders"); }
+export function getDeliveryOrders() { return read<DeliveryOrder>("deliveryOrders"); }
+export function getOpnameSessions() { return read<OpnameSession>("opnameSessions"); }
+export function getReturns() { return read<ReturnOrder>("returns"); }
+export function getTransfers() { return read<StockTransfer>("transfers"); }
+export function getAdjustments() { return read<StockAdjustment>("adjustments"); }
+export function getWarehouses() { return read<Warehouse>("warehouses"); }

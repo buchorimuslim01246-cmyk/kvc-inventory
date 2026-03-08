@@ -1,6 +1,7 @@
 import { useState } from "react";
 import AppLayout from "@/components/layout/AppLayout";
-import { mockProducts, formatRupiah, getMargin, type Product } from "@/lib/mock-data";
+import { formatRupiah, getMargin, type Product } from "@/lib/mock-data";
+import { useProducts } from "@/lib/store";
 import { Plus, Search, Package } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -10,7 +11,7 @@ import AddProductDialog from "@/components/products/AddProductDialog";
 export default function Products() {
   const [search, setSearch] = useState("");
   const [dialogOpen, setDialogOpen] = useState(false);
-  const [products, setProducts] = useState<Product[]>(mockProducts);
+  const [products, setProducts] = useProducts();
 
   const filtered = products.filter(
     (p) =>
@@ -47,7 +48,6 @@ export default function Products() {
           />
         </div>
 
-        {/* Product Table */}
         <div className="bg-card rounded-xl border border-border/60 shadow-sm overflow-hidden">
           {filtered.length === 0 ? (
             <div className="text-center py-12 text-muted-foreground">

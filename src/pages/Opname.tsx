@@ -1,10 +1,8 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import AppLayout from "@/components/layout/AppLayout";
-import {
-  mockOpnameSessions, mockProducts, getOpnameDiscrepancies, getOpnameTotalItems, getOpnameCountedItems,
-  type OpnameSession, type OpnameStatus, type OpnameItem,
-} from "@/lib/mock-data";
+import { getOpnameDiscrepancies, getOpnameTotalItems, getOpnameCountedItems, type OpnameSession, type OpnameStatus, type OpnameItem } from "@/lib/mock-data";
+import { useOpnameSessions, useProducts } from "@/lib/store";
 import { Plus, Search, BarChart3, ChevronRight, Clock, CheckCircle2, XCircle, AlertTriangle } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -22,7 +20,8 @@ const statusConfig: Record<OpnameStatus, { label: string; className: string; ico
 
 export default function Opname() {
   const [search, setSearch] = useState("");
-  const [sessions, setSessions] = useState<OpnameSession[]>(mockOpnameSessions);
+  const [sessions, setSessions] = useOpnameSessions();
+  const [products] = useProducts();
   const [dialogOpen, setDialogOpen] = useState(false);
   const [newNotes, setNewNotes] = useState("");
 
@@ -34,7 +33,7 @@ export default function Opname() {
     const weekNum = Math.ceil((new Date().getTime() - new Date(new Date().getFullYear(), 0, 1).getTime()) / (7 * 24 * 60 * 60 * 1000));
     const sessionNumber = `OPN-${new Date().getFullYear()}-W${weekNum}`;
 
-    const items: OpnameItem[] = mockProducts.map((p) => ({
+    const items: OpnameItem[] = products.map((p) => ({
       id: `oi-new-${p.id}-${Date.now()}`,
       productId: p.id,
       alias: p.alias,
@@ -112,7 +111,7 @@ export default function Opname() {
         <DialogContent className="sm:max-w-md">
           <DialogHeader><DialogTitle>Mulai Opname Baru</DialogTitle></DialogHeader>
           <div className="space-y-4 py-2">
-            <p className="text-sm text-muted-foreground">Semua {mockProducts.length} item akan dimasukkan ke sesi opname ini.</p>
+            <p className="text-sm text-muted-foreground">Semua {products.length} item akan dimasukkan ke sesi opname ini.</p>
             <div className="space-y-2">
               <Label>Catatan (opsional)</Label>
               <Textarea placeholder="Contoh: Opname mingguan rutin..." value={newNotes} onChange={(e) => setNewNotes(e.target.value)} rows={2} />

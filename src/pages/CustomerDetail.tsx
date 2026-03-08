@@ -1,7 +1,8 @@
 import { useParams, Link } from "react-router-dom";
 import AppLayout from "@/components/layout/AppLayout";
-import { mockCustomers, mockDeliveryOrders, formatRupiah, getDOTotal, getDOTotalQty, type DOStatus } from "@/lib/mock-data";
-import { ArrowLeft, Phone, MapPin, User, FileText, CheckCircle2, XCircle, Truck } from "lucide-react";
+import { formatRupiah, getDOTotal, getDOTotalQty, type DOStatus } from "@/lib/mock-data";
+import { useCustomers, useDeliveryOrders } from "@/lib/store";
+import { ArrowLeft, Phone, MapPin, User, Truck } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 
 const statusConfig: Record<DOStatus, { label: string; className: string }> = {
@@ -15,7 +16,9 @@ const statusConfig: Record<DOStatus, { label: string; className: string }> = {
 
 export default function CustomerDetail() {
   const { id } = useParams<{ id: string }>();
-  const customer = mockCustomers.find((c) => c.id === id);
+  const [customers] = useCustomers();
+  const [deliveryOrders] = useDeliveryOrders();
+  const customer = customers.find((c) => c.id === id);
 
   if (!customer) {
     return (
@@ -28,7 +31,7 @@ export default function CustomerDetail() {
     );
   }
 
-  const relatedDOs = mockDeliveryOrders.filter((o) => o.customerId === customer.id);
+  const relatedDOs = deliveryOrders.filter((o) => o.customerId === customer.id);
 
   return (
     <AppLayout>

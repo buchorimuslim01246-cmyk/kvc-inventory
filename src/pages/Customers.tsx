@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import AppLayout from "@/components/layout/AppLayout";
-import { mockCustomers, mockDeliveryOrders, type Customer } from "@/lib/mock-data";
-import { Plus, Search, Building2, ChevronRight, Phone, MapPin } from "lucide-react";
+import { type Customer } from "@/lib/mock-data";
+import { useCustomers, useDeliveryOrders } from "@/lib/store";
+import { Plus, Search, Building2, ChevronRight, Phone } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -10,7 +11,8 @@ import AddCustomerDialog from "@/components/customers/AddCustomerDialog";
 
 export default function Customers() {
   const [search, setSearch] = useState("");
-  const [customers, setCustomers] = useState<Customer[]>(mockCustomers);
+  const [customers, setCustomers] = useCustomers();
+  const [deliveryOrders] = useDeliveryOrders();
   const [dialogOpen, setDialogOpen] = useState(false);
 
   const filtered = customers.filter(
@@ -24,7 +26,7 @@ export default function Customers() {
   };
 
   const getDOCount = (customerId: string) =>
-    mockDeliveryOrders.filter((o) => o.customerId === customerId).length;
+    deliveryOrders.filter((o) => o.customerId === customerId).length;
 
   return (
     <AppLayout>

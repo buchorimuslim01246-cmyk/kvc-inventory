@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import AppLayout from "@/components/layout/AppLayout";
-import { mockDeliveryOrders, formatRupiah, getDOTotal, getDOTotalQty, type DeliveryOrder, type DOStatus } from "@/lib/mock-data";
+import { formatRupiah, getDOTotal, getDOTotalQty, type DeliveryOrder, type DOStatus } from "@/lib/mock-data";
+import { useDeliveryOrders } from "@/lib/store";
 import { Plus, Search, Truck, ChevronRight, FileText, CheckCircle2, XCircle, Send } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -19,7 +20,7 @@ const statusConfig: Record<DOStatus, { label: string; className: string; icon: t
 
 export default function DeliveryOrders() {
   const [search, setSearch] = useState("");
-  const [orders, setOrders] = useState<DeliveryOrder[]>(mockDeliveryOrders);
+  const [orders, setOrders] = useDeliveryOrders();
   const [dialogOpen, setDialogOpen] = useState(false);
 
   const filtered = orders.filter(

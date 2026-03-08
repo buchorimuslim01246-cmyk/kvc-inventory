@@ -1,6 +1,7 @@
 import { useState } from "react";
 import AppLayout from "@/components/layout/AppLayout";
-import { mockWarehouses, type Warehouse } from "@/lib/warehouse-data";
+import { type Warehouse } from "@/lib/warehouse-data";
+import { useWarehouses } from "@/lib/store";
 import { Plus, Search, Warehouse as WarehouseIcon, MapPin } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -22,7 +23,7 @@ const typeColors: Record<string, string> = {
 
 export default function Warehouses() {
   const [search, setSearch] = useState("");
-  const [warehouses, setWarehouses] = useState<Warehouse[]>(mockWarehouses);
+  const [warehouses, setWarehouses] = useWarehouses();
   const [dialogOpen, setDialogOpen] = useState(false);
   const [form, setForm] = useState({ name: "", code: "", address: "", type: "Utama" as Warehouse["type"], notes: "" });
 

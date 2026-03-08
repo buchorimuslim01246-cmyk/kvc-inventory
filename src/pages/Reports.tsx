@@ -1,7 +1,8 @@
 import React, { useState, useMemo } from "react";
 import { format } from "date-fns";
 import AppLayout from "@/components/layout/AppLayout";
-import { mockProducts, mockDeliveryOrders, formatRupiah, type DeliveryOrder } from "@/lib/mock-data";
+import { formatRupiah, type DeliveryOrder } from "@/lib/mock-data";
+import { useProducts, useDeliveryOrders } from "@/lib/store";
 import { generateJournal } from "@/lib/journal-data";
 import { Search, FileBarChart, ArrowDownUp, Package, TrendingUp, TrendingDown, Users, ChevronDown, ChevronRight, Printer, ClipboardList, CalendarIcon, X, Download } from "lucide-react";
 import { Input } from "@/components/ui/input";
@@ -131,13 +132,13 @@ function handlePrintRekapDO(rekapData: CustomerRekapRow[], month: string, year: 
 }
 
 function RekapDOBulanan({
-  month, year, onMonthChange, onYearChange, expandedCustomer, onToggleCustomer,
+  month, year, onMonthChange, onYearChange, expandedCustomer, onToggleCustomer, deliveryOrders,
 }: {
   month: string; year: string; onMonthChange: (v: string) => void; onYearChange: (v: string) => void;
-  expandedCustomer: string | null; onToggleCustomer: (id: string) => void;
+  expandedCustomer: string | null; onToggleCustomer: (id: string) => void; deliveryOrders: DeliveryOrder[];
 }) {
   const rekapData = useMemo(() => {
-    const filtered = mockDeliveryOrders.filter((d) => {
+    const filtered = deliveryOrders.filter((d) => {
       const [y, m] = d.createdAt.split("-");
       return y === year && m === month && d.status !== "Dibatalkan";
     });
@@ -188,7 +189,7 @@ function RekapDOBulanan({
   const grandTotalValue = rekapData.reduce((s, r) => s + r.totalValue, 0);
   const grandDOCount = rekapData.reduce((s, r) => s + r.doCount, 0);
 
-  const years = Array.from(new Set(mockDeliveryOrders.map((d) => d.createdAt.split("-")[0]))).sort().reverse();
+  const years = Array.from(new Set(deliveryOrders.map((d) => d.createdAt.split("-")[0]))).sort().reverse();
   if (!years.includes(year)) years.unshift(year);
 
   return (
@@ -306,9 +307,12 @@ export default function Reports() {
   const [journalTo, setJournalTo] = useState<Date | undefined>(undefined);
   const [journalType, setJournalType] = useState("all");
 
+  const [products] = useProducts();
+  const [deliveryOrders] = useDeliveryOrders();
+
   const journal = useMemo(() => generateJournal(), []);
 
-  const filteredProducts = mockProducts.filter(
+  const filteredProducts = products.filter(
     (p) => p.alias.toLowerCase().includes(search.toLowerCase()) || p.sku.toLowerCase().includes(search.toLowerCase())
   );
 
@@ -348,9 +352,9 @@ export default function Reports() {
     }).reverse();
   }, [stockCardEntries]);
 
-  const selectedProduct = mockProducts.find((p) => p.id === stockCardProduct);
+  const selectedProduct = products.find((p) => p.id === stockCardProduct);
 
-  const totalStockValue = mockProducts.reduce((sum, p) => sum + p.stockBalance * p.buyPrice, 0);
+  const totalStockValue = products.reduce((sum, p) => sum + p.stockBalance * p.buyPrice, 0);
   const totalIn = journal.reduce((sum, j) => sum + j.qtyIn, 0);
   const totalOut = journal.reduce((sum, j) => sum + j.qtyOut, 0);
 
@@ -365,7 +369,7 @@ export default function Reports() {
         <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
           <div className="stat-card">
             <div className="flex items-center gap-2 text-muted-foreground text-sm"><Package className="h-4 w-4" />Total Produk</div>
-            <p className="text-xl font-bold text-foreground mt-1">{mockProducts.length}</p>
+            <p className="text-xl font-bold text-foreground mt-1">{products.length}</p>
           </div>
           <div className="stat-card">
             <div className="flex items-center gap-2 text-muted-foreground text-sm"><FileBarChart className="h-4 w-4" />Nilai Stok</div>
@@ -581,7 +585,7 @@ export default function Reports() {
               <Select value={stockCardProduct} onValueChange={setStockCardProduct}>
                 <SelectTrigger className="w-[280px]"><SelectValue placeholder="Pilih produk..." /></SelectTrigger>
                 <SelectContent>
-                  {mockProducts.map((p) => (
+                  {products.map((p) => (
                     <SelectItem key={p.id} value={p.id}>{p.alias} ({p.sku})</SelectItem>
                   ))}
                 </SelectContent>
@@ -718,6 +722,7 @@ export default function Reports() {
               onYearChange={setRekapYear}
               expandedCustomer={expandedCustomer}
               onToggleCustomer={(id) => setExpandedCustomer((prev) => prev === id ? null : id)}
+              deliveryOrders={deliveryOrders}
             />
           </TabsContent>
         </Tabs>

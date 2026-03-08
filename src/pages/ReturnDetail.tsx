@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import AppLayout from "@/components/layout/AppLayout";
-import { mockReturns, getReturnTotal, getReturnTotalQty, type ReturnOrder, type ReturnStatus } from "@/lib/return-data";
+import { getReturnTotal, getReturnTotalQty, type ReturnOrder, type ReturnStatus } from "@/lib/return-data";
 import { formatRupiah } from "@/lib/mock-data";
+import { useReturns } from "@/lib/store";
 import { ArrowLeft, FileText, Loader2, CheckCircle2, XCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -17,8 +18,8 @@ const statusConfig: Record<ReturnStatus, { label: string; className: string; ico
 
 export default function ReturnDetail() {
   const { id } = useParams<{ id: string }>();
-  const initial = mockReturns.find((r) => r.id === id);
-  const [ret, setRet] = useState<ReturnOrder | undefined>(initial);
+  const [allReturns, setAllReturns] = useReturns();
+  const ret = allReturns.find((r) => r.id === id);
 
   if (!ret) {
     return (
@@ -34,14 +35,18 @@ export default function ReturnDetail() {
   const status = statusConfig[ret.status];
   const StatusIcon = status.icon;
 
+  const updateReturn = (updated: ReturnOrder) => {
+    setAllReturns((prev) => prev.map((r) => r.id === updated.id ? updated : r));
+  };
+
   const handleProcess = () => {
-    setRet({ ...ret, status: "Diproses" });
+    updateReturn({ ...ret, status: "Diproses" });
     toast({ title: "🔄 Retur diproses", description: `${ret.returnNumber} sedang diproses` });
   };
 
   const handleComplete = () => {
     const today = new Date().toISOString().slice(0, 10);
-    setRet({ ...ret, status: "Selesai", completedAt: today });
+    updateReturn({ ...ret, status: "Selesai", completedAt: today });
     toast({ title: "✅ Retur selesai", description: `${ret.returnNumber} telah diselesaikan` });
   };
 

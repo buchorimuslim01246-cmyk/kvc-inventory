@@ -1,7 +1,8 @@
 import { useState, useRef } from "react";
 import { useParams, Link } from "react-router-dom";
 import AppLayout from "@/components/layout/AppLayout";
-import { mockDeliveryOrders, formatRupiah, getDOTotal, getDOTotalQty, type DeliveryOrder, type DOStatus } from "@/lib/mock-data";
+import { formatRupiah, getDOTotal, getDOTotalQty, type DeliveryOrder, type DOStatus } from "@/lib/mock-data";
+import { useDeliveryOrders } from "@/lib/store";
 import { ArrowLeft, CheckCircle2, XCircle, FileText, Send, Printer, AlertTriangle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -22,8 +23,8 @@ const statusConfig: Record<DOStatus, { label: string; className: string; icon: t
 
 export default function DODetail() {
   const { id } = useParams<{ id: string }>();
-  const initialOrder = mockDeliveryOrders.find((o) => o.id === id);
-  const [order, setOrder] = useState<DeliveryOrder | undefined>(initialOrder);
+  const [allOrders, setAllOrders] = useDeliveryOrders();
+  const order = allOrders.find((o) => o.id === id);
   const [confirmSend, setConfirmSend] = useState(false);
   const [confirmReceive, setConfirmReceive] = useState(false);
   const printRef = useRef<HTMLDivElement>(null);
@@ -42,32 +43,34 @@ export default function DODetail() {
   const status = statusConfig[order.status];
   const StatusIcon = status.icon;
 
+  const updateOrder = (updated: DeliveryOrder) => {
+    setAllOrders((prev) => prev.map((o) => o.id === updated.id ? updated : o));
+  };
+
   const handleSubmitApproval = () => {
-    setOrder({ ...order, status: "Menunggu Approval" });
+    updateOrder({ ...order, status: "Menunggu Approval" });
     toast({ title: "📋 Menunggu Approval", description: `${order.doNumber} telah diajukan untuk approval` });
   };
 
   const handleApprove = () => {
-    setOrder({ ...order, status: "Approved" });
+    updateOrder({ ...order, status: "Approved" });
     toast({ title: "✅ DO Approved", description: `${order.doNumber} telah di-approve` });
   };
 
   const handleSend = () => {
     const today = new Date().toISOString().slice(0, 10);
-    setOrder({ ...order, status: "Dikirim", deliveredAt: today });
+    updateOrder({ ...order, status: "Dikirim", deliveredAt: today });
     toast({ title: "📦 DO Dikirim", description: `${order.doNumber} telah dikirim ke ${order.customerName}` });
     setConfirmSend(false);
   };
 
   const handleReceive = () => {
-    setOrder({ ...order, status: "Diterima" });
+    updateOrder({ ...order, status: "Diterima" });
     toast({ title: "✅ DO Diterima", description: `${order.doNumber} telah diterima oleh ${order.customerName}` });
     setConfirmReceive(false);
   };
 
   const handlePrint = () => {
-    const printContent = printRef.current;
-    if (!printContent) return;
     const win = window.open("", "_blank");
     if (!win) return;
     win.document.write(`
@@ -81,7 +84,6 @@ export default function DODetail() {
             .header h1 { font-size: 22px; font-weight: 700; letter-spacing: 1px; }
             .header p { font-size: 12px; color: #666; margin-top: 4px; }
             .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 25px; }
-            .info-box { }
             .info-box h3 { font-size: 11px; text-transform: uppercase; color: #888; margin-bottom: 6px; letter-spacing: 0.5px; }
             .info-box p { font-size: 13px; line-height: 1.5; }
             table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
@@ -92,7 +94,6 @@ export default function DODetail() {
             .font-mono { font-family: 'Courier New', monospace; font-size: 11px; }
             .total-row { background: #f9f9f9; font-weight: 700; }
             .signatures { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin-top: 60px; text-align: center; }
-            .sig-box { }
             .sig-box p:first-child { font-size: 11px; color: #888; margin-bottom: 60px; }
             .sig-box p:last-child { border-top: 1px solid #ccc; padding-top: 6px; font-size: 12px; }
             @media print { body { padding: 20px; } }
@@ -210,7 +211,6 @@ export default function DODetail() {
           </div>
         </div>
 
-        {/* Summary */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div className="stat-card">
             <p className="text-sm text-muted-foreground">Total Item</p>
@@ -226,7 +226,6 @@ export default function DODetail() {
           </div>
         </div>
 
-        {/* Items Table */}
         <div ref={printRef} className="bg-card rounded-xl border border-border/60 shadow-sm overflow-hidden">
           <div className="px-5 py-4 border-b border-border">
             <h2 className="font-semibold text-foreground">Daftar Barang</h2>
@@ -273,7 +272,6 @@ export default function DODetail() {
         </div>
       </div>
 
-      {/* Confirm Send */}
       <AlertDialog open={confirmSend} onOpenChange={setConfirmSend}>
         <AlertDialogContent>
           <AlertDialogHeader>
@@ -291,7 +289,6 @@ export default function DODetail() {
         </AlertDialogContent>
       </AlertDialog>
 
-      {/* Confirm Receive */}
       <AlertDialog open={confirmReceive} onOpenChange={setConfirmReceive}>
         <AlertDialogContent>
           <AlertDialogHeader>

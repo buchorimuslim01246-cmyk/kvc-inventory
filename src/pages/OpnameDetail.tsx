@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import AppLayout from "@/components/layout/AppLayout";
-import { mockOpnameSessions, getOpnameDiscrepancies, getOpnameTotalItems, getOpnameCountedItems, type OpnameSession, type OpnameStatus } from "@/lib/mock-data";
+import { getOpnameDiscrepancies, getOpnameTotalItems, getOpnameCountedItems, type OpnameSession, type OpnameStatus } from "@/lib/mock-data";
+import { useOpnameSessions } from "@/lib/store";
 import { ArrowLeft, CheckCircle2, XCircle, Clock, AlertTriangle, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -21,10 +22,8 @@ const statusConfig: Record<OpnameStatus, { label: string; className: string; ico
 
 export default function OpnameDetail() {
   const { id } = useParams<{ id: string }>();
-  const initialSession = mockOpnameSessions.find((s) => s.id === id);
-  const [session, setSession] = useState<OpnameSession | undefined>(
-    initialSession ? { ...initialSession, items: initialSession.items.map((i) => ({ ...i })) } : undefined
-  );
+  const [allSessions, setAllSessions] = useOpnameSessions();
+  const session = allSessions.find((s) => s.id === id);
   const [confirmSubmit, setConfirmSubmit] = useState(false);
   const [confirmApprove, setConfirmApprove] = useState(false);
   const [confirmReject, setConfirmReject] = useState(false);
@@ -49,21 +48,25 @@ export default function OpnameDetail() {
   const isEditable = session.status === "Dalam Proses";
   const isApprovable = session.status === "Menunggu Approval";
 
+  const updateSession = (updated: OpnameSession) => {
+    setAllSessions((prev) => prev.map((s) => s.id === updated.id ? updated : s));
+  };
+
   const updatePhysicalStock = (itemId: string, value: string) => {
-    setSession((prev) => {
-      if (!prev) return prev;
-      return { ...prev, items: prev.items.map((item) => item.id === itemId ? { ...item, physicalStock: value === "" ? null : parseInt(value) } : item) };
-    });
+    const updatedItems = session.items.map((item) =>
+      item.id === itemId ? { ...item, physicalStock: value === "" ? null : parseInt(value) } : item
+    );
+    updateSession({ ...session, items: updatedItems });
   };
 
   const handleSubmitForApproval = () => {
-    setSession((prev) => prev ? { ...prev, status: "Menunggu Approval" as OpnameStatus, completedAt: new Date().toISOString().slice(0, 10) } : prev);
+    updateSession({ ...session, status: "Menunggu Approval" as OpnameStatus, completedAt: new Date().toISOString().slice(0, 10) });
     toast({ title: "📋 Opname Disubmit", description: `${discrepancies.length} selisih ditemukan. Menunggu approval.` });
     setConfirmSubmit(false);
   };
 
   const handleApprove = () => {
-    setSession((prev) => prev ? { ...prev, status: "Disetujui" as OpnameStatus, approvedAt: new Date().toISOString().slice(0, 10) } : prev);
+    updateSession({ ...session, status: "Disetujui" as OpnameStatus, approvedAt: new Date().toISOString().slice(0, 10) });
     const adjustments = discrepancies.map((d) => `${d.alias} (${d.sku}): ${d.systemStock} → ${d.physicalStock}`);
     toast({
       title: "✅ Opname Disetujui",
@@ -78,7 +81,7 @@ export default function OpnameDetail() {
   };
 
   const handleReject = () => {
-    setSession((prev) => prev ? { ...prev, status: "Ditolak" as OpnameStatus } : prev);
+    updateSession({ ...session, status: "Ditolak" as OpnameStatus });
     toast({ title: "Opname Ditolak", description: "Stok tidak berubah." });
     setConfirmReject(false);
   };
