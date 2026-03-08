@@ -1,8 +1,8 @@
 import { useState, useMemo } from "react";
 import AppLayout from "@/components/layout/AppLayout";
-import { mockProducts, formatRupiah } from "@/lib/mock-data";
+import { mockProducts, mockDeliveryOrders, mockCustomers, formatRupiah, getDOTotal, getDOTotalQty, type DeliveryOrder } from "@/lib/mock-data";
 import { generateJournal, type JournalEntry } from "@/lib/journal-data";
-import { Search, FileBarChart, ArrowDownUp, Package, TrendingUp, TrendingDown } from "lucide-react";
+import { Search, FileBarChart, ArrowDownUp, Package, TrendingUp, TrendingDown, Users, ChevronDown, ChevronRight } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
