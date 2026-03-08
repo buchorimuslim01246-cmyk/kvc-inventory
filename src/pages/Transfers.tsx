@@ -1,6 +1,7 @@
 import { useState } from "react";
 import AppLayout from "@/components/layout/AppLayout";
-import { mockTransfers, mockAdjustments, getTransferTotalQty, getAdjustmentTotalQty, type StockTransfer, type TransferStatus, type StockAdjustment } from "@/lib/transfer-data";
+import { getTransferTotalQty, getAdjustmentTotalQty, type StockTransfer, type TransferStatus, type StockAdjustment } from "@/lib/transfer-data";
+import { useTransfers, useAdjustments } from "@/lib/store";
 import { ArrowRightLeft, Sliders, FileText, Loader2, CheckCircle2, XCircle, Send, Plus, Minus, ShieldAlert } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -23,8 +24,8 @@ const adjTypeConfig = {
 
 export default function Transfers() {
   const [tab, setTab] = useState("transfers");
-  const [transfers, setTransfers] = useState<StockTransfer[]>(mockTransfers);
-  const [adjustments, setAdjustments] = useState<StockAdjustment[]>(mockAdjustments);
+  const [transfers, setTransfers] = useTransfers();
+  const [adjustments, setAdjustments] = useAdjustments();
   const [showTransfer, setShowTransfer] = useState(false);
   const [showAdjustment, setShowAdjustment] = useState(false);
 

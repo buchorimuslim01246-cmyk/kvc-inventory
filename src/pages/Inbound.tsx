@@ -2,13 +2,13 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import AppLayout from "@/components/layout/AppLayout";
 import {
-  mockInboundOrders,
   formatRupiah,
   getInboundTotal,
   getInboundTotalQty,
   type InboundOrder,
   type InboundStatus,
 } from "@/lib/mock-data";
+import { useInboundOrders } from "@/lib/store";
 import { Plus, Search, ClipboardList, ChevronRight, Truck, CheckCircle2, XCircle, FileText } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -23,7 +23,7 @@ const statusConfig: Record<InboundStatus, { label: string; className: string; ic
 
 export default function Inbound() {
   const [search, setSearch] = useState("");
-  const [orders, setOrders] = useState<InboundOrder[]>(mockInboundOrders);
+  const [orders, setOrders] = useInboundOrders();
   const [dialogOpen, setDialogOpen] = useState(false);
 
   const filtered = orders.filter(
@@ -39,7 +39,6 @@ export default function Inbound() {
   return (
     <AppLayout>
       <div className="space-y-6">
-        {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
             <h1 className="page-header">Barang Masuk</h1>
@@ -51,7 +50,6 @@ export default function Inbound() {
           </Button>
         </div>
 
-        {/* Search */}
         <div className="relative max-w-sm">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <Input
@@ -62,7 +60,6 @@ export default function Inbound() {
           />
         </div>
 
-        {/* Order List */}
         <div className="space-y-3">
           {filtered.length === 0 && (
             <div className="text-center py-12 text-muted-foreground">

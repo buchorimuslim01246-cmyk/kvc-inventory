@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import AppLayout from "@/components/layout/AppLayout";
-import { mockSuppliers, mockInboundOrders, type Supplier } from "@/lib/mock-data";
-import { Plus, Search, Users, ChevronRight, Phone, MapPin } from "lucide-react";
+import { type Supplier } from "@/lib/mock-data";
+import { useSuppliers, useInboundOrders } from "@/lib/store";
+import { Plus, Search, Users, Phone, MapPin } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -10,7 +11,8 @@ import AddSupplierDialog from "@/components/suppliers/AddSupplierDialog";
 
 export default function Suppliers() {
   const [search, setSearch] = useState("");
-  const [suppliers, setSuppliers] = useState<Supplier[]>(mockSuppliers);
+  const [suppliers, setSuppliers] = useSuppliers();
+  const [inboundOrders] = useInboundOrders();
   const [dialogOpen, setDialogOpen] = useState(false);
 
   const filtered = suppliers.filter(
@@ -18,7 +20,7 @@ export default function Suppliers() {
   );
 
   const handleAdd = (supplier: Supplier) => { setSuppliers((prev) => [supplier, ...prev]); };
-  const getOrderCount = (supplierId: string) => mockInboundOrders.filter((o) => o.supplierId === supplierId).length;
+  const getOrderCount = (supplierId: string) => inboundOrders.filter((o) => o.supplierId === supplierId).length;
 
   return (
     <AppLayout>
