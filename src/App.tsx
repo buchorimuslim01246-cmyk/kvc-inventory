@@ -19,6 +19,7 @@ import Transfers from "./pages/Transfers";
 import Opname from "./pages/Opname";
 import OpnameDetail from "./pages/OpnameDetail";
 import Reports from "./pages/Reports";
+import Settings from "./pages/Settings";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -46,6 +47,7 @@ const App = () => (
           <Route path="/opname" element={<Opname />} />
           <Route path="/opname/:id" element={<OpnameDetail />} />
           <Route path="/laporan" element={<Reports />} />
+          <Route path="/pengaturan" element={<Settings />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
