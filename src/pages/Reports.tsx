@@ -307,9 +307,12 @@ export default function Reports() {
   const [journalTo, setJournalTo] = useState<Date | undefined>(undefined);
   const [journalType, setJournalType] = useState("all");
 
+  const [products] = useProducts();
+  const [deliveryOrders] = useDeliveryOrders();
+
   const journal = useMemo(() => generateJournal(), []);
 
-  const filteredProducts = mockProducts.filter(
+  const filteredProducts = products.filter(
     (p) => p.alias.toLowerCase().includes(search.toLowerCase()) || p.sku.toLowerCase().includes(search.toLowerCase())
   );
 
