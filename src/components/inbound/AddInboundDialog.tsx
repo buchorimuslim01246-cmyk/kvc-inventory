@@ -19,7 +19,7 @@ import {
 } from "@/components/ui/select";
 import { Plus, Trash2 } from "lucide-react";
 import {
-  SUPPLIERS,
+  mockSuppliers,
   mockProducts,
   formatRupiah,
   type InboundOrder,
@@ -88,10 +88,13 @@ export default function AddInboundDialog({ open, onOpenChange, onAdd }: Props) {
       };
     });
 
+    const selectedSupplier = mockSuppliers.find((s) => s.id === supplier);
+
     const order: InboundOrder = {
       id: `inb-${Date.now()}`,
       orderNumber,
-      supplierName: supplier,
+      supplierId: supplier,
+      supplierName: selectedSupplier?.name ?? supplier,
       status: "Draft",
       items: inboundItems,
       notes,
@@ -122,8 +125,8 @@ export default function AddInboundDialog({ open, onOpenChange, onAdd }: Props) {
                   <SelectValue placeholder="Pilih supplier" />
                 </SelectTrigger>
                 <SelectContent>
-                  {SUPPLIERS.map((s) => (
-                    <SelectItem key={s} value={s}>{s}</SelectItem>
+                {mockSuppliers.map((s) => (
+                    <SelectItem key={s.id} value={s.id}>{s.name}</SelectItem>
                   ))}
                 </SelectContent>
               </Select>

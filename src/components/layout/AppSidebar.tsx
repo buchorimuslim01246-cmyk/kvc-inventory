@@ -6,11 +6,13 @@ import {
   BarChart3,
   Settings,
   Box,
+  Users,
 } from "lucide-react";
 
 const navItems = [
   { icon: LayoutDashboard, label: "Dashboard", path: "/" },
   { icon: Package, label: "Produk", path: "/produk" },
+  { icon: Users, label: "Supplier", path: "/supplier" },
   { icon: ClipboardList, label: "Barang Masuk", path: "/inbound" },
   { icon: BarChart3, label: "Stock Opname", path: "/opname" },
   { icon: Settings, label: "Pengaturan", path: "/pengaturan", disabled: true },
