@@ -4,6 +4,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Download, Upload, AlertTriangle, RotateCcw } from "lucide-react";
 import { toast } from "sonner";
 import { useRef } from "react";
+import { resetAllToSeed } from "@/lib/store";
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger,
@@ -72,9 +73,7 @@ export default function Settings() {
   };
 
   const handleReset = () => {
-    STORE_KEYS.forEach((key) => {
-      localStorage.removeItem(STORAGE_PREFIX + key);
-    });
+    resetAllToSeed();
     toast.success("Data berhasil di-reset ke data awal. Halaman akan di-refresh.");
     setTimeout(() => window.location.reload(), 1500);
   };
