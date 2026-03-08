@@ -6,6 +6,9 @@ import { Search, FileBarChart, ArrowDownUp, Package, TrendingUp, TrendingDown, U
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import {
+  Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
+} from "@/components/ui/select";
 
 const journalTypeColors: Record<string, string> = {
   Inbound: "bg-success/10 text-success",
