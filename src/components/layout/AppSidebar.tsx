@@ -1,6 +1,7 @@
 import { Link, useLocation } from "react-router-dom";
 import {
   LayoutDashboard, Package, Users, Building2, ClipboardList, Truck, BarChart3, Settings, Box,
+  Warehouse, RotateCcw, ArrowRightLeft, FileBarChart,
 } from "lucide-react";
 
 const navItems = [
@@ -8,9 +9,13 @@ const navItems = [
   { icon: Package, label: "Produk", path: "/produk" },
   { icon: Users, label: "Supplier", path: "/supplier" },
   { icon: Building2, label: "Customer", path: "/customer" },
+  { icon: Warehouse, label: "Gudang", path: "/gudang" },
   { icon: ClipboardList, label: "Barang Masuk", path: "/inbound" },
   { icon: Truck, label: "Delivery Order", path: "/delivery-order" },
+  { icon: RotateCcw, label: "Retur", path: "/retur" },
+  { icon: ArrowRightLeft, label: "Transfer & Adj.", path: "/transfer" },
   { icon: BarChart3, label: "Stock Opname", path: "/opname" },
+  { icon: FileBarChart, label: "Laporan", path: "/laporan" },
   { icon: Settings, label: "Pengaturan", path: "/pengaturan", disabled: true },
 ];
 
@@ -29,7 +34,7 @@ export default function AppSidebar() {
         </div>
       </div>
 
-      <nav className="flex-1 px-3 py-4 space-y-1">
+      <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
         {navItems.map((item) => {
           const isActive = item.path === "/" ? location.pathname === "/" : location.pathname.startsWith(item.path);
           if (item.disabled) {
@@ -49,7 +54,7 @@ export default function AppSidebar() {
       </nav>
 
       <div className="px-5 py-4 border-t border-sidebar-border">
-        <p className="text-xs text-sidebar-muted">v2.0 — F&B Supply</p>
+        <p className="text-xs text-sidebar-muted">v2.1 — F&B Supply</p>
       </div>
     </aside>
   );

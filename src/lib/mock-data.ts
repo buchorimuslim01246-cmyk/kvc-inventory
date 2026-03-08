@@ -187,7 +187,7 @@ export function getInboundTotalQty(order: InboundOrder): number {
 
 // ---- Delivery Order Types & Mock Data ----
 
-export type DOStatus = "Draft" | "Dikirim" | "Diterima" | "Dibatalkan";
+export type DOStatus = "Draft" | "Menunggu Approval" | "Approved" | "Dikirim" | "Diterima" | "Dibatalkan";
 
 export interface DOItem {
   id: string;
