@@ -31,10 +31,23 @@ export default function Transfers() {
   return (
     <AppLayout>
       <div className="space-y-6">
-        <div>
-          <h1 className="page-header">Transfer & Adjustment</h1>
-          <p className="page-subheader mt-1">Kelola perpindahan dan penyesuaian stok antar gudang</p>
+        <div className="flex items-center justify-between">
+          <div>
+            <h1 className="page-header">Transfer & Adjustment</h1>
+            <p className="page-subheader mt-1">Kelola perpindahan dan penyesuaian stok antar gudang</p>
+          </div>
+          <div className="flex gap-2">
+            <Button variant="outline" onClick={() => setShowAdjustment(true)} className="gap-1.5">
+              <Sliders className="h-4 w-4" /> Adjustment
+            </Button>
+            <Button onClick={() => setShowTransfer(true)} className="gap-1.5">
+              <Plus className="h-4 w-4" /> Transfer Baru
+            </Button>
+          </div>
         </div>
+
+        <AddTransferDialog open={showTransfer} onOpenChange={setShowTransfer} onAdd={(tf) => setTransfers((prev) => [tf, ...prev])} />
+        <AddAdjustmentDialog open={showAdjustment} onOpenChange={setShowAdjustment} onAdd={(adj) => setAdjustments((prev) => [adj, ...prev])} />
 
         <Tabs value={tab} onValueChange={setTab}>
           <TabsList>
