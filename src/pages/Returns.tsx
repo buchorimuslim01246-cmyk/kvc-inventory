@@ -20,8 +20,10 @@ const statusConfig: Record<ReturnStatus, { label: string; className: string; ico
 export default function Returns() {
   const [search, setSearch] = useState("");
   const [tab, setTab] = useState("all");
+  const [returns, setReturns] = useState<ReturnOrder[]>(mockReturns);
+  const [showAdd, setShowAdd] = useState(false);
 
-  const filtered = mockReturns.filter((r) => {
+  const filtered = returns.filter((r) => {
     const matchSearch =
       r.returnNumber.toLowerCase().includes(search.toLowerCase()) ||
       r.contactName.toLowerCase().includes(search.toLowerCase());
