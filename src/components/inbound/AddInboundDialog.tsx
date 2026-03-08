@@ -88,10 +88,13 @@ export default function AddInboundDialog({ open, onOpenChange, onAdd }: Props) {
       };
     });
 
+    const selectedSupplier = mockSuppliers.find((s) => s.id === supplier);
+
     const order: InboundOrder = {
       id: `inb-${Date.now()}`,
       orderNumber,
-      supplierName: supplier,
+      supplierId: supplier,
+      supplierName: selectedSupplier?.name ?? supplier,
       status: "Draft",
       items: inboundItems,
       notes,
