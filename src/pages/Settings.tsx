@@ -4,6 +4,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Download, Upload, AlertTriangle, RotateCcw } from "lucide-react";
 import { toast } from "sonner";
 import { useRef } from "react";
+import { resetAllToSeed } from "@/lib/store";
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger,
