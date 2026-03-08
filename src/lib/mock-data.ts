@@ -10,6 +10,7 @@ export interface Variant {
 export interface Product {
   id: string;
   name: string;
+  aliasName: string;
   category: string;
   variants: Variant[];
   createdAt: string;
@@ -45,6 +46,7 @@ export const mockProducts: Product[] = [
   {
     id: "prod-001",
     name: "Gamis Aisyah Premium",
+    aliasName: "GAP",
     category: "Gamis",
     createdAt: "2024-05-10",
     variants: [
@@ -59,6 +61,7 @@ export const mockProducts: Product[] = [
   {
     id: "prod-002",
     name: "Khimar Zafira Jumbo",
+    aliasName: "KZJ",
     category: "Khimar",
     createdAt: "2024-05-12",
     variants: [
@@ -70,6 +73,7 @@ export const mockProducts: Product[] = [
   {
     id: "prod-003",
     name: "Tunik Khadijah Daily",
+    aliasName: "TKD",
     category: "Tunik",
     createdAt: "2024-05-15",
     variants: [
@@ -82,6 +86,7 @@ export const mockProducts: Product[] = [
   {
     id: "prod-004",
     name: "Abaya Hajar Exclusive",
+    aliasName: "AHE",
     category: "Abaya",
     createdAt: "2024-05-18",
     variants: [

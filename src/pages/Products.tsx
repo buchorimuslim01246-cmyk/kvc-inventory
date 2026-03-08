@@ -16,6 +16,7 @@ export default function Products() {
   const filtered = products.filter(
     (p) =>
       p.name.toLowerCase().includes(search.toLowerCase()) ||
+      p.aliasName.toLowerCase().includes(search.toLowerCase()) ||
       p.category.toLowerCase().includes(search.toLowerCase())
   );
 
@@ -76,6 +77,11 @@ export default function Products() {
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2">
                     <h3 className="font-semibold text-foreground truncate">{product.name}</h3>
+                    {product.aliasName && (
+                      <Badge variant="secondary" className="text-[10px] shrink-0">
+                        {product.aliasName}
+                      </Badge>
+                    )}
                     {hasLow && (
                       <Badge variant="outline" className="text-warning border-warning/30 text-[10px] shrink-0">
                         Stok Rendah

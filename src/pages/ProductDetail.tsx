@@ -45,7 +45,10 @@ export default function ProductDetail() {
           </Link>
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div>
-              <h1 className="page-header">{product.name}</h1>
+              <h1 className="page-header">
+                {product.name}
+                {product.aliasName && <span className="text-muted-foreground text-base font-normal ml-2">({product.aliasName})</span>}
+              </h1>
               <p className="page-subheader mt-1">
                 {product.category} · Dibuat {product.createdAt}
               </p>

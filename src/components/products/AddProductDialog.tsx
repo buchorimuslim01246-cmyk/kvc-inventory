@@ -26,6 +26,7 @@ interface Props {
 
 export default function AddProductDialog({ open, onOpenChange, onAdd }: Props) {
   const [name, setName] = useState("");
+  const [aliasName, setAliasName] = useState("");
   const [category, setCategory] = useState("");
 
   const handleSubmit = () => {
@@ -34,6 +35,7 @@ export default function AddProductDialog({ open, onOpenChange, onAdd }: Props) {
     const product: Product = {
       id: `prod-${Date.now()}`,
       name: name.trim(),
+      aliasName: aliasName.trim(),
       category,
       variants: [],
       createdAt: new Date().toISOString().slice(0, 10),
@@ -41,6 +43,7 @@ export default function AddProductDialog({ open, onOpenChange, onAdd }: Props) {
 
     onAdd(product);
     setName("");
+    setAliasName("");
     setCategory("");
     onOpenChange(false);
   };
@@ -59,6 +62,15 @@ export default function AddProductDialog({ open, onOpenChange, onAdd }: Props) {
               placeholder="Contoh: Gamis Aisyah Premium"
               value={name}
               onChange={(e) => setName(e.target.value)}
+            />
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="product-alias">Alias / Nama Singkat</Label>
+            <Input
+              id="product-alias"
+              placeholder="Contoh: GAP"
+              value={aliasName}
+              onChange={(e) => setAliasName(e.target.value)}
             />
           </div>
           <div className="space-y-2">
