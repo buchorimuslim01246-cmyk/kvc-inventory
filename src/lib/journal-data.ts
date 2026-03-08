@@ -1,8 +1,8 @@
-import { mockInboundOrders, mockDeliveryOrders } from "./mock-data";
+import { mockInboundOrders, mockDeliveryOrders, mockOpnameSessions } from "./mock-data";
 import { mockReturns } from "./return-data";
 import { mockTransfers, mockAdjustments } from "./transfer-data";
 
-export type JournalType = "Inbound" | "Outbound (DO)" | "Retur Supplier" | "Retur Customer" | "Transfer Masuk" | "Transfer Keluar" | "Adjustment";
+export type JournalType = "Inbound" | "Outbound (DO)" | "Retur Supplier" | "Retur Customer" | "Transfer Masuk" | "Transfer Keluar" | "Adjustment" | "Stock Opname";
 
 export interface JournalEntry {
   id: string;
@@ -10,6 +10,7 @@ export interface JournalEntry {
   type: JournalType;
   referenceNumber: string;
   contactName: string;
+  productId: string;
   productAlias: string;
   sku: string;
   unit: string;
@@ -31,6 +32,7 @@ export function generateJournal(): JournalEntry[] {
           type: "Inbound",
           referenceNumber: o.orderNumber,
           contactName: o.supplierName,
+          productId: item.productId,
           productAlias: item.alias,
           sku: item.sku,
           unit: item.unit,
@@ -51,6 +53,7 @@ export function generateJournal(): JournalEntry[] {
           type: "Outbound (DO)",
           referenceNumber: o.doNumber,
           contactName: o.customerName,
+          productId: item.productId,
           productAlias: item.alias,
           sku: item.sku,
           unit: item.unit,
@@ -72,6 +75,7 @@ export function generateJournal(): JournalEntry[] {
           type: isSupplier ? "Retur Supplier" : "Retur Customer",
           referenceNumber: r.returnNumber,
           contactName: r.contactName,
+          productId: item.productId,
           productAlias: item.alias,
           sku: item.sku,
           unit: item.unit,
@@ -92,6 +96,7 @@ export function generateJournal(): JournalEntry[] {
           type: "Transfer Keluar",
           referenceNumber: t.transferNumber,
           contactName: `${t.fromWarehouseName} → ${t.toWarehouseName}`,
+          productId: item.productId,
           productAlias: item.alias,
           sku: item.sku,
           unit: item.unit,
@@ -104,6 +109,7 @@ export function generateJournal(): JournalEntry[] {
           type: "Transfer Masuk",
           referenceNumber: t.transferNumber,
           contactName: `${t.fromWarehouseName} → ${t.toWarehouseName}`,
+          productId: item.productId,
           productAlias: item.alias,
           sku: item.sku,
           unit: item.unit,
@@ -123,6 +129,7 @@ export function generateJournal(): JournalEntry[] {
         type: "Adjustment",
         referenceNumber: a.adjustmentNumber,
         contactName: a.warehouseName,
+        productId: item.productId,
         productAlias: item.alias,
         sku: item.sku,
         unit: item.unit,
@@ -131,6 +138,30 @@ export function generateJournal(): JournalEntry[] {
       });
     });
   });
+
+  // Stock Opname (approved sessions with discrepancies)
+  mockOpnameSessions
+    .filter((s) => s.status === "Disetujui")
+    .forEach((s) => {
+      s.items.forEach((item) => {
+        if (item.physicalStock !== null && item.physicalStock !== item.systemStock) {
+          const diff = item.physicalStock - item.systemStock;
+          entries.push({
+            id: `j-opn-${item.id}`,
+            date: s.approvedAt || s.completedAt || s.createdAt,
+            type: "Stock Opname",
+            referenceNumber: s.sessionNumber,
+            contactName: `Sistem: ${item.systemStock} → Fisik: ${item.physicalStock}`,
+            productId: item.productId,
+            productAlias: item.alias,
+            sku: item.sku,
+            unit: item.unit,
+            qtyIn: diff > 0 ? diff : 0,
+            qtyOut: diff < 0 ? Math.abs(diff) : 0,
+          });
+        }
+      });
+    });
 
   return entries.sort((a, b) => b.date.localeCompare(a.date));
 }
