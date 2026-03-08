@@ -19,6 +19,7 @@ import Transfers from "./pages/Transfers";
 import Opname from "./pages/Opname";
 import OpnameDetail from "./pages/OpnameDetail";
 import Reports from "./pages/Reports";
+import Settings from "./pages/Settings";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
