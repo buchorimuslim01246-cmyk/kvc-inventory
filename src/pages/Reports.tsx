@@ -585,7 +585,7 @@ export default function Reports() {
               <Select value={stockCardProduct} onValueChange={setStockCardProduct}>
                 <SelectTrigger className="w-[280px]"><SelectValue placeholder="Pilih produk..." /></SelectTrigger>
                 <SelectContent>
-                  {mockProducts.map((p) => (
+                  {products.map((p) => (
                     <SelectItem key={p.id} value={p.id}>{p.alias} ({p.sku})</SelectItem>
                   ))}
                 </SelectContent>
