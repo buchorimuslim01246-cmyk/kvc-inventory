@@ -10,6 +10,8 @@ import AddDODialog from "@/components/delivery-orders/AddDODialog";
 
 const statusConfig: Record<DOStatus, { label: string; className: string; icon: typeof CheckCircle2 }> = {
   Draft: { label: "Draft", className: "bg-muted text-muted-foreground", icon: FileText },
+  "Menunggu Approval": { label: "Menunggu Approval", className: "bg-warning/10 text-warning", icon: FileText },
+  Approved: { label: "Approved", className: "bg-primary/10 text-primary", icon: CheckCircle2 },
   Dikirim: { label: "Dikirim", className: "bg-blue-500/10 text-blue-600", icon: Send },
   Diterima: { label: "Diterima", className: "bg-success/10 text-success", icon: CheckCircle2 },
   Dibatalkan: { label: "Dibatalkan", className: "bg-destructive/10 text-destructive", icon: XCircle },

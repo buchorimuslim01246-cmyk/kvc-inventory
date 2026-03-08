@@ -6,6 +6,8 @@ import { Badge } from "@/components/ui/badge";
 
 const statusConfig: Record<DOStatus, { label: string; className: string }> = {
   Draft: { label: "Draft", className: "bg-muted text-muted-foreground" },
+  "Menunggu Approval": { label: "Menunggu Approval", className: "bg-warning/10 text-warning" },
+  Approved: { label: "Approved", className: "bg-primary/10 text-primary" },
   Dikirim: { label: "Dikirim", className: "bg-blue-500/10 text-blue-600" },
   Diterima: { label: "Diterima", className: "bg-success/10 text-success" },
   Dibatalkan: { label: "Dibatalkan", className: "bg-destructive/10 text-destructive" },

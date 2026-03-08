@@ -13,6 +13,8 @@ import {
 
 const statusConfig: Record<DOStatus, { label: string; className: string; icon: typeof CheckCircle2 }> = {
   Draft: { label: "Draft", className: "bg-muted text-muted-foreground", icon: FileText },
+  "Menunggu Approval": { label: "Menunggu Approval", className: "bg-warning/10 text-warning", icon: FileText },
+  Approved: { label: "Approved", className: "bg-primary/10 text-primary", icon: CheckCircle2 },
   Dikirim: { label: "Dikirim", className: "bg-blue-500/10 text-blue-600", icon: Send },
   Diterima: { label: "Diterima", className: "bg-success/10 text-success", icon: CheckCircle2 },
   Dibatalkan: { label: "Dibatalkan", className: "bg-destructive/10 text-destructive", icon: XCircle },
@@ -39,6 +41,16 @@ export default function DODetail() {
 
   const status = statusConfig[order.status];
   const StatusIcon = status.icon;
+
+  const handleSubmitApproval = () => {
+    setOrder({ ...order, status: "Menunggu Approval" });
+    toast({ title: "📋 Menunggu Approval", description: `${order.doNumber} telah diajukan untuk approval` });
+  };
+
+  const handleApprove = () => {
+    setOrder({ ...order, status: "Approved" });
+    toast({ title: "✅ DO Approved", description: `${order.doNumber} telah di-approve` });
+  };
 
   const handleSend = () => {
     const today = new Date().toISOString().slice(0, 10);
@@ -175,6 +187,16 @@ export default function DODetail() {
                 <Printer className="h-4 w-4" /> Cetak PDF
               </Button>
               {order.status === "Draft" && (
+                <Button variant="outline" onClick={handleSubmitApproval} className="gap-2">
+                  <FileText className="h-4 w-4" /> Ajukan Approval
+                </Button>
+              )}
+              {order.status === "Menunggu Approval" && (
+                <Button onClick={handleApprove} className="gap-2 bg-primary">
+                  <CheckCircle2 className="h-4 w-4" /> Approve
+                </Button>
+              )}
+              {order.status === "Approved" && (
                 <Button onClick={() => setConfirmSend(true)} className="gap-2">
                   <Send className="h-4 w-4" /> Kirim
                 </Button>
