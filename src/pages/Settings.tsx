@@ -73,9 +73,7 @@ export default function Settings() {
   };
 
   const handleReset = () => {
-    STORE_KEYS.forEach((key) => {
-      localStorage.removeItem(STORAGE_PREFIX + key);
-    });
+    resetAllToSeed();
     toast.success("Data berhasil di-reset ke data awal. Halaman akan di-refresh.");
     setTimeout(() => window.location.reload(), 1500);
   };
