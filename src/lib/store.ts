@@ -71,6 +71,15 @@ function write<T>(key: StoreKey, data: T[]) {
   notify(key);
 }
 
+// ---- Reset all data to seed ----
+export function resetAllToSeed() {
+  const allKeys = Object.keys(seeds) as StoreKey[];
+  allKeys.forEach((key) => {
+    localStorage.removeItem(getKey(key));
+    cache.delete(key);
+  });
+}
+
 // ---- React hook ----
 
 export function useStore<T>(key: StoreKey): [T[], (updater: T[] | ((prev: T[]) => T[])) => void] {
