@@ -76,6 +76,7 @@ export default function Reports() {
           <TabsList>
             <TabsTrigger value="inventory" className="gap-1.5"><Package className="h-3.5 w-3.5" />Inventory Query</TabsTrigger>
             <TabsTrigger value="journal" className="gap-1.5"><ArrowDownUp className="h-3.5 w-3.5" />Journal In/Out</TabsTrigger>
+            <TabsTrigger value="rekap-do" className="gap-1.5"><Users className="h-3.5 w-3.5" />Rekap DO Bulanan</TabsTrigger>
           </TabsList>
 
           <TabsContent value="inventory" className="mt-4 space-y-4">
