@@ -3,7 +3,7 @@ import { format } from "date-fns";
 import AppLayout from "@/components/layout/AppLayout";
 import { mockProducts, mockDeliveryOrders, formatRupiah, type DeliveryOrder } from "@/lib/mock-data";
 import { generateJournal } from "@/lib/journal-data";
-import { Search, FileBarChart, ArrowDownUp, Package, TrendingUp, TrendingDown, Users, ChevronDown, ChevronRight, Printer, ClipboardList, CalendarIcon, X } from "lucide-react";
+import { Search, FileBarChart, ArrowDownUp, Package, TrendingUp, TrendingDown, Users, ChevronDown, ChevronRight, Printer, ClipboardList, CalendarIcon, X, Download } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
