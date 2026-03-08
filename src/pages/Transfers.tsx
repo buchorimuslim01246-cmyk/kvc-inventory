@@ -56,13 +56,13 @@ export default function Transfers() {
           </TabsList>
 
           <TabsContent value="transfers" className="space-y-3 mt-4">
-            {mockTransfers.length === 0 && (
+            {transfers.length === 0 && (
               <div className="text-center py-12 text-muted-foreground">
                 <ArrowRightLeft className="h-10 w-10 mx-auto mb-3 opacity-40" />
                 <p className="text-sm">Tidak ada transfer</p>
               </div>
             )}
-            {mockTransfers.map((tf, i) => {
+            {transfers.map((tf, i) => {
               const status = transferStatusConfig[tf.status];
               const StatusIcon = status.icon;
               return (
