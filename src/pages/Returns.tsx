@@ -3,10 +3,12 @@ import { Link } from "react-router-dom";
 import AppLayout from "@/components/layout/AppLayout";
 import { mockReturns, getReturnTotal, getReturnTotalQty, type ReturnOrder, type ReturnStatus } from "@/lib/return-data";
 import { formatRupiah } from "@/lib/mock-data";
-import { Search, ChevronRight, RotateCcw, FileText, Loader2, CheckCircle2, XCircle } from "lucide-react";
+import { Search, ChevronRight, RotateCcw, FileText, Loader2, CheckCircle2, XCircle, Plus } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import AddReturnDialog from "@/components/returns/AddReturnDialog";
 
 const statusConfig: Record<ReturnStatus, { label: string; className: string; icon: typeof CheckCircle2 }> = {
   Draft: { label: "Draft", className: "bg-muted text-muted-foreground", icon: FileText },
