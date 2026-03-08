@@ -72,7 +72,7 @@ export default function Settings() {
   };
 
   return (
-    <AppLayout title="Pengaturan">
+    <AppLayout>
       <div className="max-w-2xl space-y-6">
         <Card>
           <CardHeader>

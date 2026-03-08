@@ -47,6 +47,7 @@ const App = () => (
           <Route path="/opname" element={<Opname />} />
           <Route path="/opname/:id" element={<OpnameDetail />} />
           <Route path="/laporan" element={<Reports />} />
+          <Route path="/pengaturan" element={<Settings />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>

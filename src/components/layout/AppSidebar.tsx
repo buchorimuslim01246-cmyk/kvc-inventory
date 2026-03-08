@@ -16,7 +16,7 @@ const navItems = [
   { icon: ArrowRightLeft, label: "Transfer & Adj.", path: "/transfer" },
   { icon: BarChart3, label: "Stock Opname", path: "/opname" },
   { icon: FileBarChart, label: "Laporan", path: "/laporan" },
-  { icon: Settings, label: "Pengaturan", path: "/pengaturan", disabled: true },
+  { icon: Settings, label: "Pengaturan", path: "/pengaturan" },
 ];
 
 export default function AppSidebar() {
