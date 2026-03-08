@@ -10,6 +10,7 @@ export interface Variant {
 export interface Product {
   id: string;
   name: string;
+  aliasName: string;
   category: string;
   variants: Variant[];
   createdAt: string;
