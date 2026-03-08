@@ -37,14 +37,6 @@ export default function AppSidebar() {
       <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
         {navItems.map((item) => {
           const isActive = item.path === "/" ? location.pathname === "/" : location.pathname.startsWith(item.path);
-          if (item.disabled) {
-            return (
-              <div key={item.path} className="sidebar-item text-sidebar-muted/50 cursor-not-allowed">
-                <item.icon className="h-5 w-5" /><span>{item.label}</span>
-                <span className="ml-auto text-[10px] uppercase tracking-wider opacity-60">Soon</span>
-              </div>
-            );
-          }
           return (
             <Link key={item.path} to={item.path} className={`sidebar-item ${isActive ? "sidebar-item-active" : "sidebar-item-inactive"}`}>
               <item.icon className="h-5 w-5" /><span>{item.label}</span>
