@@ -65,6 +65,15 @@ export default function AddProductDialog({ open, onOpenChange, onAdd }: Props) {
             />
           </div>
           <div className="space-y-2">
+            <Label htmlFor="product-alias">Alias / Nama Singkat</Label>
+            <Input
+              id="product-alias"
+              placeholder="Contoh: GAP"
+              value={aliasName}
+              onChange={(e) => setAliasName(e.target.value)}
+            />
+          </div>
+          <div className="space-y-2">
             <Label>Kategori</Label>
             <Select value={category} onValueChange={setCategory}>
               <SelectTrigger>
