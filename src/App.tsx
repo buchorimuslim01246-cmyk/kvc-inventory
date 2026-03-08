@@ -6,6 +6,8 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import Products from "./pages/Products";
 import ProductDetail from "./pages/ProductDetail";
+import Inbound from "./pages/Inbound";
+import InboundDetail from "./pages/InboundDetail";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -20,6 +22,8 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/produk" element={<Products />} />
           <Route path="/produk/:id" element={<ProductDetail />} />
+          <Route path="/inbound" element={<Inbound />} />
+          <Route path="/inbound/:id" element={<InboundDetail />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>

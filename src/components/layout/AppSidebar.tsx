@@ -11,7 +11,7 @@ import {
 const navItems = [
   { icon: LayoutDashboard, label: "Dashboard", path: "/" },
   { icon: Package, label: "Produk", path: "/produk" },
-  { icon: ClipboardList, label: "Barang Masuk", path: "/inbound", disabled: true },
+  { icon: ClipboardList, label: "Barang Masuk", path: "/inbound" },
   { icon: BarChart3, label: "Stock Opname", path: "/opname", disabled: true },
   { icon: Settings, label: "Pengaturan", path: "/pengaturan", disabled: true },
 ];
@@ -67,7 +67,7 @@ export default function AppSidebar() {
 
       {/* Footer */}
       <div className="px-5 py-4 border-t border-sidebar-border">
-        <p className="text-xs text-sidebar-muted">v1.0 — Tahap 1</p>
+        <p className="text-xs text-sidebar-muted">v1.0 — Tahap 2</p>
       </div>
     </aside>
   );
