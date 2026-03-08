@@ -90,13 +90,13 @@ export default function Transfers() {
           </TabsContent>
 
           <TabsContent value="adjustments" className="space-y-3 mt-4">
-            {mockAdjustments.length === 0 && (
+            {adjustments.length === 0 && (
               <div className="text-center py-12 text-muted-foreground">
                 <Sliders className="h-10 w-10 mx-auto mb-3 opacity-40" />
                 <p className="text-sm">Tidak ada adjustment</p>
               </div>
             )}
-            {mockAdjustments.map((adj, i) => {
+            {adjustments.map((adj, i) => {
               const typeConf = adjTypeConfig[adj.type];
               const TypeIcon = typeConf.icon;
               return (
