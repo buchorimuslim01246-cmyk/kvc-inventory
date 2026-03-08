@@ -125,8 +125,8 @@ export default function AddInboundDialog({ open, onOpenChange, onAdd }: Props) {
                   <SelectValue placeholder="Pilih supplier" />
                 </SelectTrigger>
                 <SelectContent>
-                  {SUPPLIERS.map((s) => (
-                    <SelectItem key={s} value={s}>{s}</SelectItem>
+                {mockSuppliers.map((s) => (
+                    <SelectItem key={s.id} value={s.id}>{s.name}</SelectItem>
                   ))}
                 </SelectContent>
               </Select>
