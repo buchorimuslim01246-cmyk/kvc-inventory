@@ -71,6 +71,14 @@ export default function Settings() {
     e.target.value = "";
   };
 
+  const handleReset = () => {
+    STORE_KEYS.forEach((key) => {
+      localStorage.removeItem(STORAGE_PREFIX + key);
+    });
+    toast.success("Data berhasil di-reset ke data awal. Halaman akan di-refresh.");
+    setTimeout(() => window.location.reload(), 1500);
+  };
+
   return (
     <AppLayout>
       <div className="max-w-2xl space-y-6">
@@ -121,6 +129,42 @@ export default function Settings() {
                 <AlertDialogFooter>
                   <AlertDialogCancel>Batal</AlertDialogCancel>
                   <AlertDialogAction onClick={handleRestore}>Ya, Restore</AlertDialogAction>
+                </AlertDialogFooter>
+              </AlertDialogContent>
+            </AlertDialog>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <RotateCcw className="h-5 w-5" /> Reset Data Seeding
+            </CardTitle>
+            <CardDescription>
+              Kembalikan semua data ke kondisi awal (data contoh bawaan aplikasi). Semua perubahan yang pernah dilakukan akan hilang.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-3">
+            <div className="flex items-start gap-2 rounded-md border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive">
+              <AlertTriangle className="h-4 w-4 mt-0.5 shrink-0" />
+              <span>Reset akan menghapus semua data dan menggantinya dengan data contoh bawaan. Tindakan ini tidak bisa dibatalkan.</span>
+            </div>
+            <AlertDialog>
+              <AlertDialogTrigger asChild>
+                <Button variant="destructive">
+                  <RotateCcw className="h-4 w-4 mr-2" /> Reset ke Data Awal
+                </Button>
+              </AlertDialogTrigger>
+              <AlertDialogContent>
+                <AlertDialogHeader>
+                  <AlertDialogTitle>Konfirmasi Reset</AlertDialogTitle>
+                  <AlertDialogDescription>
+                    Semua data akan dihapus dan dikembalikan ke data contoh bawaan aplikasi. Tindakan ini tidak bisa dibatalkan. Lanjutkan?
+                  </AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                  <AlertDialogCancel>Batal</AlertDialogCancel>
+                  <AlertDialogAction onClick={handleReset}>Ya, Reset</AlertDialogAction>
                 </AlertDialogFooter>
               </AlertDialogContent>
             </AlertDialog>
