@@ -312,12 +312,25 @@ export default function Reports() {
     (p) => p.alias.toLowerCase().includes(search.toLowerCase()) || p.sku.toLowerCase().includes(search.toLowerCase())
   );
 
-  const filteredJournal = journal.filter(
-    (j) =>
-      j.productAlias.toLowerCase().includes(search.toLowerCase()) ||
-      j.referenceNumber.toLowerCase().includes(search.toLowerCase()) ||
-      j.contactName.toLowerCase().includes(search.toLowerCase())
-  );
+  const filteredJournal = useMemo(() => {
+    return journal.filter((j) => {
+      const matchSearch =
+        j.productAlias.toLowerCase().includes(search.toLowerCase()) ||
+        j.referenceNumber.toLowerCase().includes(search.toLowerCase()) ||
+        j.contactName.toLowerCase().includes(search.toLowerCase());
+      if (!matchSearch) return false;
+      if (journalType !== "all" && j.type !== journalType) return false;
+      if (journalFrom) {
+        const d = new Date(j.date + "T00:00:00");
+        if (d < journalFrom) return false;
+      }
+      if (journalTo) {
+        const d = new Date(j.date + "T00:00:00");
+        if (d > journalTo) return false;
+      }
+      return true;
+    });
+  }, [journal, search, journalFrom, journalTo, journalType]);
 
   // Stock Card — filtered journal for selected product
   const stockCardEntries = useMemo(() => {
