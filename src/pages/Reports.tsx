@@ -608,6 +608,26 @@ export default function Reports() {
               <div className="bg-card rounded-xl border border-border/60 shadow-sm overflow-hidden">
                 <div className="px-5 py-4 border-b border-border flex items-center justify-between">
                   <h2 className="font-semibold text-foreground">Stock Card — {selectedProduct?.alias}</h2>
+                  <div className="flex items-center gap-2">
+                  <Button variant="outline" size="sm" className="gap-1.5 text-xs" onClick={() => {
+                    if (!selectedProduct) return;
+                    const BOM = "\uFEFF";
+                    const headers = ["Tanggal","Tipe","Referensi","Keterangan","IN","OUT","Saldo"];
+                    const rows = stockCardRunning.map(e => [
+                      e.date, e.type, e.referenceNumber, e.contactName,
+                      e.qtyIn || "", e.qtyOut || "", e.runningBalance
+                    ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(","));
+                    const csv = BOM + [headers.join(","), ...rows].join("\n");
+                    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement("a");
+                    a.href = url;
+                    a.download = `Stock_Card_${selectedProduct.alias.replace(/\s+/g, "_")}.csv`;
+                    a.click();
+                    URL.revokeObjectURL(url);
+                  }}>
+                    <Download className="h-3.5 w-3.5" /> Export CSV
+                  </Button>
                   <Button variant="outline" size="sm" className="gap-1.5" onClick={() => {
                     if (!selectedProduct) return;
                     const win = window.open("", "_blank");
