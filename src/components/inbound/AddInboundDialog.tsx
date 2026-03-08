@@ -19,7 +19,7 @@ import {
 } from "@/components/ui/select";
 import { Plus, Trash2 } from "lucide-react";
 import {
-  SUPPLIERS,
+  mockSuppliers,
   mockProducts,
   formatRupiah,
   type InboundOrder,
