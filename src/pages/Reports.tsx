@@ -352,9 +352,9 @@ export default function Reports() {
     }).reverse();
   }, [stockCardEntries]);
 
-  const selectedProduct = mockProducts.find((p) => p.id === stockCardProduct);
+  const selectedProduct = products.find((p) => p.id === stockCardProduct);
 
-  const totalStockValue = mockProducts.reduce((sum, p) => sum + p.stockBalance * p.buyPrice, 0);
+  const totalStockValue = products.reduce((sum, p) => sum + p.stockBalance * p.buyPrice, 0);
   const totalIn = journal.reduce((sum, j) => sum + j.qtyIn, 0);
   const totalOut = journal.reduce((sum, j) => sum + j.qtyOut, 0);
 
