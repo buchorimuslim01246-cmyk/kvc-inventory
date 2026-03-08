@@ -302,6 +302,9 @@ export default function Reports() {
   const [rekapYear, setRekapYear] = useState(() => String(new Date().getFullYear()));
   const [expandedCustomer, setExpandedCustomer] = useState<string | null>(null);
   const [stockCardProduct, setStockCardProduct] = useState("");
+  const [journalFrom, setJournalFrom] = useState<Date | undefined>(undefined);
+  const [journalTo, setJournalTo] = useState<Date | undefined>(undefined);
+  const [journalType, setJournalType] = useState("all");
 
   const journal = useMemo(() => generateJournal(), []);
 
