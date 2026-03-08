@@ -496,8 +496,31 @@ export default function Reports() {
               )}
             </div>
 
-            <div className="text-xs text-muted-foreground">
-              Menampilkan {filteredJournal.length} entri
+            <div className="flex items-center justify-between">
+              <div className="text-xs text-muted-foreground">
+                Menampilkan {filteredJournal.length} entri
+              </div>
+              <Button variant="outline" size="sm" className="gap-1.5 text-xs" onClick={() => {
+                const BOM = "\uFEFF";
+                const headers = ["Tanggal","Tipe","Referensi","Kontak","Produk","SKU","Unit","IN","OUT"];
+                const rows = filteredJournal.map(j => [
+                  j.date, j.type, j.referenceNumber, j.contactName, j.productAlias, j.sku, j.unit,
+                  j.qtyIn || "", j.qtyOut || ""
+                ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(","));
+                const csv = BOM + [headers.join(","), ...rows].join("\n");
+                const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                a.href = url;
+                const fromStr = journalFrom ? format(journalFrom, "yyyyMMdd") : "";
+                const toStr = journalTo ? format(journalTo, "yyyyMMdd") : "";
+                const suffix = fromStr || toStr ? `_${fromStr}-${toStr}` : "";
+                a.download = `Journal_InOut${suffix}.csv`;
+                a.click();
+                URL.revokeObjectURL(url);
+              }}>
+                <Download className="h-3.5 w-3.5" /> Export CSV
+              </Button>
             </div>
             <div className="bg-card rounded-xl border border-border/60 shadow-sm overflow-hidden">
               <div className="overflow-x-auto">
