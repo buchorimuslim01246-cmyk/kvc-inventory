@@ -26,6 +26,7 @@ interface Props {
 
 export default function AddProductDialog({ open, onOpenChange, onAdd }: Props) {
   const [name, setName] = useState("");
+  const [aliasName, setAliasName] = useState("");
   const [category, setCategory] = useState("");
 
   const handleSubmit = () => {
@@ -34,6 +35,7 @@ export default function AddProductDialog({ open, onOpenChange, onAdd }: Props) {
     const product: Product = {
       id: `prod-${Date.now()}`,
       name: name.trim(),
+      aliasName: aliasName.trim(),
       category,
       variants: [],
       createdAt: new Date().toISOString().slice(0, 10),
@@ -41,6 +43,7 @@ export default function AddProductDialog({ open, onOpenChange, onAdd }: Props) {
 
     onAdd(product);
     setName("");
+    setAliasName("");
     setCategory("");
     onOpenChange(false);
   };
