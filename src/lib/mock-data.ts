@@ -46,6 +46,7 @@ export const mockProducts: Product[] = [
   {
     id: "prod-001",
     name: "Gamis Aisyah Premium",
+    aliasName: "GAP",
     category: "Gamis",
     createdAt: "2024-05-10",
     variants: [
