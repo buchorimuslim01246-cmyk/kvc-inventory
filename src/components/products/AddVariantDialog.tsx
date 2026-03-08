@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
   Dialog,
   DialogContent,
@@ -17,34 +17,47 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { COLORS, SIZES, type Variant } from "@/lib/mock-data";
+import { Pencil, RotateCcw } from "lucide-react";
 
 interface Props {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   productName: string;
+  productAlias?: string;
   onAdd: (variant: Variant) => void;
 }
 
-export default function AddVariantDialog({ open, onOpenChange, productName, onAdd }: Props) {
+function generateSku(prefix: string, color: string, size: string) {
+  const c = color.slice(0, 3).toUpperCase().replace(/\s/g, "");
+  const s = size.replace(/\s/g, "");
+  return [prefix.toUpperCase(), c, s].filter(Boolean).join("-");
+}
+
+export default function AddVariantDialog({ open, onOpenChange, productName, productAlias, onAdd }: Props) {
   const [color, setColor] = useState("");
   const [size, setSize] = useState("");
   const [stock, setStock] = useState("");
   const [cost, setCost] = useState("");
+  const [sku, setSku] = useState("");
+  const [skuManual, setSkuManual] = useState(false);
+
+  const prefix = productAlias || productName.slice(0, 3);
+
+  // Auto-generate SKU when color/size change (unless manual mode)
+  useEffect(() => {
+    if (!skuManual && color && size) {
+      setSku(generateSku(prefix, color, size));
+    }
+  }, [color, size, prefix, skuManual]);
 
   const handleSubmit = () => {
-    if (!color || !size) return;
-
-    const skuParts = [
-      productName.slice(0, 3).toUpperCase(),
-      color.slice(0, 3).toUpperCase(),
-      size,
-    ];
+    if (!color || !size || !sku.trim()) return;
 
     const variant: Variant = {
       id: `var-${Date.now()}`,
       color,
       size,
-      sku: skuParts.join("-"),
+      sku: sku.trim(),
       stockQuantity: parseInt(stock) || 0,
       unitCost: parseInt(cost) || 0,
     };
@@ -54,6 +67,8 @@ export default function AddVariantDialog({ open, onOpenChange, productName, onAd
     setSize("");
     setStock("");
     setCost("");
+    setSku("");
+    setSkuManual(false);
     onOpenChange(false);
   };
 
@@ -92,6 +107,45 @@ export default function AddVariantDialog({ open, onOpenChange, productName, onAd
               </Select>
             </div>
           </div>
+
+          {/* SKU field */}
+          <div className="space-y-2">
+            <div className="flex items-center justify-between">
+              <Label>SKU</Label>
+              {skuManual ? (
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  className="h-6 px-2 text-xs gap-1 text-muted-foreground"
+                  onClick={() => {
+                    setSkuManual(false);
+                    if (color && size) setSku(generateSku(prefix, color, size));
+                  }}
+                >
+                  <RotateCcw className="h-3 w-3" /> Auto
+                </Button>
+              ) : (
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  className="h-6 px-2 text-xs gap-1 text-muted-foreground"
+                  onClick={() => setSkuManual(true)}
+                >
+                  <Pencil className="h-3 w-3" /> Edit Manual
+                </Button>
+              )}
+            </div>
+            <Input
+              value={sku}
+              onChange={(e) => setSku(e.target.value)}
+              disabled={!skuManual}
+              placeholder={color && size ? generateSku(prefix, color, size) : "Pilih warna & ukuran dulu"}
+              className="font-mono text-sm"
+            />
+          </div>
+
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
               <Label>Stok Awal</Label>
@@ -115,7 +169,7 @@ export default function AddVariantDialog({ open, onOpenChange, productName, onAd
         </div>
         <DialogFooter>
           <Button variant="outline" onClick={() => onOpenChange(false)}>Batal</Button>
-          <Button onClick={handleSubmit} disabled={!color || !size}>Simpan</Button>
+          <Button onClick={handleSubmit} disabled={!color || !size || !sku.trim()}>Simpan</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
