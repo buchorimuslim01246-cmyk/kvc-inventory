@@ -6,6 +6,7 @@ import {
   BarChart3,
   Settings,
   Box,
+  Users,
 } from "lucide-react";
 
 const navItems = [
