@@ -10,8 +10,7 @@ import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
 } from "@/components/ui/select";
 import { Plus, Trash2 } from "lucide-react";
-import { mockProducts } from "@/lib/mock-data";
-import { mockWarehouses } from "@/lib/warehouse-data";
+import { useProducts, useWarehouses } from "@/lib/store";
 import type { StockTransfer, TransferItem } from "@/lib/transfer-data";
 
 interface Props {
@@ -26,6 +25,8 @@ interface DraftItem {
 }
 
 export default function AddTransferDialog({ open, onOpenChange, onAdd }: Props) {
+  const [products] = useProducts();
+  const [warehouses] = useWarehouses();
   const [fromWarehouse, setFromWarehouse] = useState("");
   const [toWarehouse, setToWarehouse] = useState("");
   const [notes, setNotes] = useState("");
@@ -44,12 +45,12 @@ export default function AddTransferDialog({ open, onOpenChange, onAdd }: Props) 
 
   const handleSubmit = () => {
     if (!isValid) return;
-    const from = mockWarehouses.find((w) => w.id === fromWarehouse);
-    const to = mockWarehouses.find((w) => w.id === toWarehouse);
+    const from = warehouses.find((w) => w.id === fromWarehouse);
+    const to = warehouses.find((w) => w.id === toWarehouse);
     const transferNumber = `TF-${new Date().getFullYear()}-${String(Date.now()).slice(-3)}`;
 
     const transferItems: TransferItem[] = items.map((draft, i) => {
-      const product = mockProducts.find((p) => p.id === draft.productId)!;
+      const product = products.find((p) => p.id === draft.productId)!;
       return {
         id: `ti-new-${Date.now()}-${i}`,
         productId: product.id,
@@ -98,7 +99,7 @@ export default function AddTransferDialog({ open, onOpenChange, onAdd }: Props) 
               <Select value={fromWarehouse} onValueChange={setFromWarehouse}>
                 <SelectTrigger><SelectValue placeholder="Pilih gudang asal" /></SelectTrigger>
                 <SelectContent>
-                  {mockWarehouses.map((w) => (
+                  {warehouses.map((w) => (
                     <SelectItem key={w.id} value={w.id}>{w.name}</SelectItem>
                   ))}
                 </SelectContent>
@@ -109,7 +110,7 @@ export default function AddTransferDialog({ open, onOpenChange, onAdd }: Props) 
               <Select value={toWarehouse} onValueChange={setToWarehouse}>
                 <SelectTrigger><SelectValue placeholder="Pilih gudang tujuan" /></SelectTrigger>
                 <SelectContent>
-                  {mockWarehouses.filter((w) => w.id !== fromWarehouse).map((w) => (
+                  {warehouses.filter((w) => w.id !== fromWarehouse).map((w) => (
                     <SelectItem key={w.id} value={w.id}>{w.name}</SelectItem>
                   ))}
                 </SelectContent>
@@ -130,7 +131,7 @@ export default function AddTransferDialog({ open, onOpenChange, onAdd }: Props) 
               </Button>
             </div>
             {items.map((item, index) => {
-              const product = mockProducts.find((p) => p.id === item.productId);
+              const product = products.find((p) => p.id === item.productId);
               return (
                 <div key={index} className="grid grid-cols-[1fr_80px_60px_36px] gap-2 items-end">
                   <div className="space-y-1">
@@ -138,7 +139,7 @@ export default function AddTransferDialog({ open, onOpenChange, onAdd }: Props) 
                     <Select value={item.productId} onValueChange={(v) => updateItem(index, "productId", v)}>
                       <SelectTrigger className="text-sm"><SelectValue placeholder="Pilih produk" /></SelectTrigger>
                       <SelectContent>
-                        {mockProducts.map((p) => (
+                        {products.map((p) => (
                           <SelectItem key={p.id} value={p.id}>{p.alias} ({p.unit})</SelectItem>
                         ))}
                       </SelectContent>

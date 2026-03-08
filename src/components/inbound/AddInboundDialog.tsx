@@ -10,7 +10,8 @@ import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
 } from "@/components/ui/select";
 import { Plus, Trash2 } from "lucide-react";
-import { mockSuppliers, mockProducts, formatRupiah, type InboundOrder, type InboundItem } from "@/lib/mock-data";
+import { formatRupiah, type InboundOrder, type InboundItem } from "@/lib/mock-data";
+import { useSuppliers, useProducts } from "@/lib/store";
 
 interface Props {
   open: boolean;
@@ -24,6 +25,8 @@ interface DraftItem {
 }
 
 export default function AddInboundDialog({ open, onOpenChange, onAdd }: Props) {
+  const [suppliers] = useSuppliers();
+  const [products] = useProducts();
   const [supplier, setSupplier] = useState("");
   const [notes, setNotes] = useState("");
   const [items, setItems] = useState<DraftItem[]>([{ productId: "", quantity: "" }]);
@@ -41,11 +44,11 @@ export default function AddInboundDialog({ open, onOpenChange, onAdd }: Props) {
 
   const handleSubmit = () => {
     if (!isValid) return;
-    const selectedSupplier = mockSuppliers.find((s) => s.id === supplier);
+    const selectedSupplier = suppliers.find((s) => s.id === supplier);
     const orderNumber = `INB-${new Date().getFullYear()}-${String(Date.now()).slice(-3)}`;
 
     const inboundItems: InboundItem[] = items.map((draft, i) => {
-      const product = mockProducts.find((p) => p.id === draft.productId)!;
+      const product = products.find((p) => p.id === draft.productId)!;
       return {
         id: `ii-new-${Date.now()}-${i}`,
         productId: product.id,
@@ -87,7 +90,7 @@ export default function AddInboundDialog({ open, onOpenChange, onAdd }: Props) {
               <Select value={supplier} onValueChange={setSupplier}>
                 <SelectTrigger><SelectValue placeholder="Pilih supplier" /></SelectTrigger>
                 <SelectContent>
-                  {mockSuppliers.map((s) => (
+                  {suppliers.map((s) => (
                     <SelectItem key={s.id} value={s.id}>{s.name}</SelectItem>
                   ))}
                 </SelectContent>
@@ -107,7 +110,7 @@ export default function AddInboundDialog({ open, onOpenChange, onAdd }: Props) {
               </Button>
             </div>
             {items.map((item, index) => {
-              const product = mockProducts.find((p) => p.id === item.productId);
+              const product = products.find((p) => p.id === item.productId);
               return (
                 <div key={index} className="grid grid-cols-[1fr_80px_80px_36px] gap-2 items-end">
                   <div className="space-y-1">
@@ -115,7 +118,7 @@ export default function AddInboundDialog({ open, onOpenChange, onAdd }: Props) {
                     <Select value={item.productId} onValueChange={(v) => updateItem(index, "productId", v)}>
                       <SelectTrigger className="text-sm"><SelectValue placeholder="Pilih produk" /></SelectTrigger>
                       <SelectContent>
-                        {mockProducts.map((p) => (
+                        {products.map((p) => (
                           <SelectItem key={p.id} value={p.id}>{p.alias} ({p.unit})</SelectItem>
                         ))}
                       </SelectContent>
