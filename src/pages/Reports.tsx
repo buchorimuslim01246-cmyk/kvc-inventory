@@ -132,13 +132,13 @@ function handlePrintRekapDO(rekapData: CustomerRekapRow[], month: string, year: 
 }
 
 function RekapDOBulanan({
-  month, year, onMonthChange, onYearChange, expandedCustomer, onToggleCustomer,
+  month, year, onMonthChange, onYearChange, expandedCustomer, onToggleCustomer, deliveryOrders,
 }: {
   month: string; year: string; onMonthChange: (v: string) => void; onYearChange: (v: string) => void;
-  expandedCustomer: string | null; onToggleCustomer: (id: string) => void;
+  expandedCustomer: string | null; onToggleCustomer: (id: string) => void; deliveryOrders: DeliveryOrder[];
 }) {
   const rekapData = useMemo(() => {
-    const filtered = mockDeliveryOrders.filter((d) => {
+    const filtered = deliveryOrders.filter((d) => {
       const [y, m] = d.createdAt.split("-");
       return y === year && m === month && d.status !== "Dibatalkan";
     });
