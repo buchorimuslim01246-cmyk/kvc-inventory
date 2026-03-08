@@ -3,7 +3,10 @@ import AppLayout from "@/components/layout/AppLayout";
 import { mockTransfers, mockAdjustments, getTransferTotalQty, getAdjustmentTotalQty, type StockTransfer, type TransferStatus, type StockAdjustment } from "@/lib/transfer-data";
 import { ArrowRightLeft, Sliders, FileText, Loader2, CheckCircle2, XCircle, Send, Plus, Minus, ShieldAlert } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import AddTransferDialog from "@/components/transfers/AddTransferDialog";
+import AddAdjustmentDialog from "@/components/transfers/AddAdjustmentDialog";
 
 const transferStatusConfig: Record<TransferStatus, { label: string; className: string; icon: typeof CheckCircle2 }> = {
   Draft: { label: "Draft", className: "bg-muted text-muted-foreground", icon: FileText },
@@ -20,6 +23,10 @@ const adjTypeConfig = {
 
 export default function Transfers() {
   const [tab, setTab] = useState("transfers");
+  const [transfers, setTransfers] = useState<StockTransfer[]>(mockTransfers);
+  const [adjustments, setAdjustments] = useState<StockAdjustment[]>(mockAdjustments);
+  const [showTransfer, setShowTransfer] = useState(false);
+  const [showAdjustment, setShowAdjustment] = useState(false);
 
   return (
     <AppLayout>
