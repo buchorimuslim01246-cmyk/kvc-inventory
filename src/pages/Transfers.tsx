@@ -3,7 +3,10 @@ import AppLayout from "@/components/layout/AppLayout";
 import { mockTransfers, mockAdjustments, getTransferTotalQty, getAdjustmentTotalQty, type StockTransfer, type TransferStatus, type StockAdjustment } from "@/lib/transfer-data";
 import { ArrowRightLeft, Sliders, FileText, Loader2, CheckCircle2, XCircle, Send, Plus, Minus, ShieldAlert } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import AddTransferDialog from "@/components/transfers/AddTransferDialog";
+import AddAdjustmentDialog from "@/components/transfers/AddAdjustmentDialog";
 
 const transferStatusConfig: Record<TransferStatus, { label: string; className: string; icon: typeof CheckCircle2 }> = {
   Draft: { label: "Draft", className: "bg-muted text-muted-foreground", icon: FileText },
@@ -20,14 +23,31 @@ const adjTypeConfig = {
 
 export default function Transfers() {
   const [tab, setTab] = useState("transfers");
+  const [transfers, setTransfers] = useState<StockTransfer[]>(mockTransfers);
+  const [adjustments, setAdjustments] = useState<StockAdjustment[]>(mockAdjustments);
+  const [showTransfer, setShowTransfer] = useState(false);
+  const [showAdjustment, setShowAdjustment] = useState(false);
 
   return (
     <AppLayout>
       <div className="space-y-6">
-        <div>
-          <h1 className="page-header">Transfer & Adjustment</h1>
-          <p className="page-subheader mt-1">Kelola perpindahan dan penyesuaian stok antar gudang</p>
+        <div className="flex items-center justify-between">
+          <div>
+            <h1 className="page-header">Transfer & Adjustment</h1>
+            <p className="page-subheader mt-1">Kelola perpindahan dan penyesuaian stok antar gudang</p>
+          </div>
+          <div className="flex gap-2">
+            <Button variant="outline" onClick={() => setShowAdjustment(true)} className="gap-1.5">
+              <Sliders className="h-4 w-4" /> Adjustment
+            </Button>
+            <Button onClick={() => setShowTransfer(true)} className="gap-1.5">
+              <Plus className="h-4 w-4" /> Transfer Baru
+            </Button>
+          </div>
         </div>
+
+        <AddTransferDialog open={showTransfer} onOpenChange={setShowTransfer} onAdd={(tf) => setTransfers((prev) => [tf, ...prev])} />
+        <AddAdjustmentDialog open={showAdjustment} onOpenChange={setShowAdjustment} onAdd={(adj) => setAdjustments((prev) => [adj, ...prev])} />
 
         <Tabs value={tab} onValueChange={setTab}>
           <TabsList>
@@ -36,13 +56,13 @@ export default function Transfers() {
           </TabsList>
 
           <TabsContent value="transfers" className="space-y-3 mt-4">
-            {mockTransfers.length === 0 && (
+            {transfers.length === 0 && (
               <div className="text-center py-12 text-muted-foreground">
                 <ArrowRightLeft className="h-10 w-10 mx-auto mb-3 opacity-40" />
                 <p className="text-sm">Tidak ada transfer</p>
               </div>
             )}
-            {mockTransfers.map((tf, i) => {
+            {transfers.map((tf, i) => {
               const status = transferStatusConfig[tf.status];
               const StatusIcon = status.icon;
               return (
@@ -70,13 +90,13 @@ export default function Transfers() {
           </TabsContent>
 
           <TabsContent value="adjustments" className="space-y-3 mt-4">
-            {mockAdjustments.length === 0 && (
+            {adjustments.length === 0 && (
               <div className="text-center py-12 text-muted-foreground">
                 <Sliders className="h-10 w-10 mx-auto mb-3 opacity-40" />
                 <p className="text-sm">Tidak ada adjustment</p>
               </div>
             )}
-            {mockAdjustments.map((adj, i) => {
+            {adjustments.map((adj, i) => {
               const typeConf = adjTypeConfig[adj.type];
               const TypeIcon = typeConf.icon;
               return (

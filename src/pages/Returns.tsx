@@ -3,10 +3,12 @@ import { Link } from "react-router-dom";
 import AppLayout from "@/components/layout/AppLayout";
 import { mockReturns, getReturnTotal, getReturnTotalQty, type ReturnOrder, type ReturnStatus } from "@/lib/return-data";
 import { formatRupiah } from "@/lib/mock-data";
-import { Search, ChevronRight, RotateCcw, FileText, Loader2, CheckCircle2, XCircle } from "lucide-react";
+import { Search, ChevronRight, RotateCcw, FileText, Loader2, CheckCircle2, XCircle, Plus } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import AddReturnDialog from "@/components/returns/AddReturnDialog";
 
 const statusConfig: Record<ReturnStatus, { label: string; className: string; icon: typeof CheckCircle2 }> = {
   Draft: { label: "Draft", className: "bg-muted text-muted-foreground", icon: FileText },
@@ -18,8 +20,10 @@ const statusConfig: Record<ReturnStatus, { label: string; className: string; ico
 export default function Returns() {
   const [search, setSearch] = useState("");
   const [tab, setTab] = useState("all");
+  const [returns, setReturns] = useState<ReturnOrder[]>(mockReturns);
+  const [showAdd, setShowAdd] = useState(false);
 
-  const filtered = mockReturns.filter((r) => {
+  const filtered = returns.filter((r) => {
     const matchSearch =
       r.returnNumber.toLowerCase().includes(search.toLowerCase()) ||
       r.contactName.toLowerCase().includes(search.toLowerCase());
@@ -32,10 +36,17 @@ export default function Returns() {
   return (
     <AppLayout>
       <div className="space-y-6">
-        <div>
-          <h1 className="page-header">Retur Barang</h1>
-          <p className="page-subheader mt-1">Kelola retur ke supplier dan dari customer</p>
+        <div className="flex items-center justify-between">
+          <div>
+            <h1 className="page-header">Retur Barang</h1>
+            <p className="page-subheader mt-1">Kelola retur ke supplier dan dari customer</p>
+          </div>
+          <Button onClick={() => setShowAdd(true)} className="gap-1.5">
+            <Plus className="h-4 w-4" /> Buat Retur
+          </Button>
         </div>
+
+        <AddReturnDialog open={showAdd} onOpenChange={setShowAdd} onAdd={(order) => setReturns((prev) => [order, ...prev])} />
 
         <Tabs value={tab} onValueChange={setTab}>
           <TabsList>
