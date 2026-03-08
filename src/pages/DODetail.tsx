@@ -42,6 +42,16 @@ export default function DODetail() {
   const status = statusConfig[order.status];
   const StatusIcon = status.icon;
 
+  const handleSubmitApproval = () => {
+    setOrder({ ...order, status: "Menunggu Approval" });
+    toast({ title: "📋 Menunggu Approval", description: `${order.doNumber} telah diajukan untuk approval` });
+  };
+
+  const handleApprove = () => {
+    setOrder({ ...order, status: "Approved" });
+    toast({ title: "✅ DO Approved", description: `${order.doNumber} telah di-approve` });
+  };
+
   const handleSend = () => {
     const today = new Date().toISOString().slice(0, 10);
     setOrder({ ...order, status: "Dikirim", deliveredAt: today });
