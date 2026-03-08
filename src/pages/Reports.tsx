@@ -443,11 +443,61 @@ export default function Reports() {
             </div>
           </TabsContent>
 
-          {/* ===== JOURNAL IN/OUT ===== */}
           <TabsContent value="journal" className="mt-4 space-y-4">
-            <div className="relative max-w-sm">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-              <Input placeholder="Cari referensi, produk, kontak..." value={search} onChange={(e) => setSearch(e.target.value)} className="pl-9" />
+            <div className="flex flex-wrap items-end gap-3">
+              <div className="relative max-w-xs flex-1 min-w-[200px]">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                <Input placeholder="Cari referensi, produk, kontak..." value={search} onChange={(e) => setSearch(e.target.value)} className="pl-9" />
+              </div>
+
+              <Popover>
+                <PopoverTrigger asChild>
+                  <Button variant="outline" className={cn("w-[140px] justify-start text-left font-normal text-sm", !journalFrom && "text-muted-foreground")}>
+                    <CalendarIcon className="h-3.5 w-3.5 mr-1.5" />
+                    {journalFrom ? format(journalFrom, "dd/MM/yyyy") : "Dari"}
+                  </Button>
+                </PopoverTrigger>
+                <PopoverContent className="w-auto p-0" align="start">
+                  <Calendar mode="single" selected={journalFrom} onSelect={setJournalFrom} initialFocus className={cn("p-3 pointer-events-auto")} />
+                </PopoverContent>
+              </Popover>
+
+              <Popover>
+                <PopoverTrigger asChild>
+                  <Button variant="outline" className={cn("w-[140px] justify-start text-left font-normal text-sm", !journalTo && "text-muted-foreground")}>
+                    <CalendarIcon className="h-3.5 w-3.5 mr-1.5" />
+                    {journalTo ? format(journalTo, "dd/MM/yyyy") : "Sampai"}
+                  </Button>
+                </PopoverTrigger>
+                <PopoverContent className="w-auto p-0" align="start">
+                  <Calendar mode="single" selected={journalTo} onSelect={setJournalTo} initialFocus className={cn("p-3 pointer-events-auto")} />
+                </PopoverContent>
+              </Popover>
+
+              <Select value={journalType} onValueChange={setJournalType}>
+                <SelectTrigger className="w-[160px]"><SelectValue placeholder="Semua Tipe" /></SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">Semua Tipe</SelectItem>
+                  <SelectItem value="Inbound">Inbound</SelectItem>
+                  <SelectItem value="Outbound (DO)">Outbound (DO)</SelectItem>
+                  <SelectItem value="Retur Supplier">Retur Supplier</SelectItem>
+                  <SelectItem value="Retur Customer">Retur Customer</SelectItem>
+                  <SelectItem value="Transfer Masuk">Transfer Masuk</SelectItem>
+                  <SelectItem value="Transfer Keluar">Transfer Keluar</SelectItem>
+                  <SelectItem value="Adjustment">Adjustment</SelectItem>
+                  <SelectItem value="Stock Opname">Stock Opname</SelectItem>
+                </SelectContent>
+              </Select>
+
+              {(journalFrom || journalTo || journalType !== "all") && (
+                <Button variant="ghost" size="sm" className="gap-1 text-xs text-muted-foreground" onClick={() => { setJournalFrom(undefined); setJournalTo(undefined); setJournalType("all"); }}>
+                  <X className="h-3 w-3" /> Reset
+                </Button>
+              )}
+            </div>
+
+            <div className="text-xs text-muted-foreground">
+              Menampilkan {filteredJournal.length} entri
             </div>
             <div className="bg-card rounded-xl border border-border/60 shadow-sm overflow-hidden">
               <div className="overflow-x-auto">
