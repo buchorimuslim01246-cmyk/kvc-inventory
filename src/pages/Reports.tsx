@@ -189,7 +189,7 @@ function RekapDOBulanan({
   const grandTotalValue = rekapData.reduce((s, r) => s + r.totalValue, 0);
   const grandDOCount = rekapData.reduce((s, r) => s + r.doCount, 0);
 
-  const years = Array.from(new Set(mockDeliveryOrders.map((d) => d.createdAt.split("-")[0]))).sort().reverse();
+  const years = Array.from(new Set(deliveryOrders.map((d) => d.createdAt.split("-")[0]))).sort().reverse();
   if (!years.includes(year)) years.unshift(year);
 
   return (
