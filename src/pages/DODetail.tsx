@@ -187,6 +187,16 @@ export default function DODetail() {
                 <Printer className="h-4 w-4" /> Cetak PDF
               </Button>
               {order.status === "Draft" && (
+                <Button variant="outline" onClick={handleSubmitApproval} className="gap-2">
+                  <FileText className="h-4 w-4" /> Ajukan Approval
+                </Button>
+              )}
+              {order.status === "Menunggu Approval" && (
+                <Button onClick={handleApprove} className="gap-2 bg-primary">
+                  <CheckCircle2 className="h-4 w-4" /> Approve
+                </Button>
+              )}
+              {order.status === "Approved" && (
                 <Button onClick={() => setConfirmSend(true)} className="gap-2">
                   <Send className="h-4 w-4" /> Kirim
                 </Button>
