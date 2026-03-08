@@ -10,7 +10,8 @@ import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
 } from "@/components/ui/select";
 import { Plus, Trash2 } from "lucide-react";
-import { mockCustomers, mockProducts, formatRupiah, type DeliveryOrder, type DOItem } from "@/lib/mock-data";
+import { formatRupiah, type DeliveryOrder, type DOItem } from "@/lib/mock-data";
+import { useCustomers, useProducts } from "@/lib/store";
 
 interface Props {
   open: boolean;
@@ -24,6 +25,8 @@ interface DraftItem {
 }
 
 export default function AddDODialog({ open, onOpenChange, onAdd }: Props) {
+  const [customers] = useCustomers();
+  const [products] = useProducts();
   const [customerId, setCustomerId] = useState("");
   const [notes, setNotes] = useState("");
   const [items, setItems] = useState<DraftItem[]>([{ productId: "", quantity: "" }]);
@@ -41,11 +44,11 @@ export default function AddDODialog({ open, onOpenChange, onAdd }: Props) {
 
   const handleSubmit = () => {
     if (!isValid) return;
-    const customer = mockCustomers.find((c) => c.id === customerId)!;
+    const customer = customers.find((c) => c.id === customerId)!;
     const doNumber = `DO-${new Date().getFullYear()}-${String(Date.now()).slice(-3)}`;
 
     const doItems: DOItem[] = items.map((draft, i) => {
-      const product = mockProducts.find((p) => p.id === draft.productId)!;
+      const product = products.find((p) => p.id === draft.productId)!;
       return {
         id: `di-new-${Date.now()}-${i}`,
         productId: product.id,
@@ -88,7 +91,7 @@ export default function AddDODialog({ open, onOpenChange, onAdd }: Props) {
               <Select value={customerId} onValueChange={setCustomerId}>
                 <SelectTrigger><SelectValue placeholder="Pilih customer" /></SelectTrigger>
                 <SelectContent>
-                  {mockCustomers.map((c) => (
+                  {customers.map((c) => (
                     <SelectItem key={c.id} value={c.id}>{c.name} ({c.alias})</SelectItem>
                   ))}
                 </SelectContent>
@@ -108,7 +111,7 @@ export default function AddDODialog({ open, onOpenChange, onAdd }: Props) {
               </Button>
             </div>
             {items.map((item, index) => {
-              const product = mockProducts.find((p) => p.id === item.productId);
+              const product = products.find((p) => p.id === item.productId);
               return (
                 <div key={index} className="grid grid-cols-[1fr_80px_80px_36px] gap-2 items-end">
                   <div className="space-y-1">
@@ -118,7 +121,7 @@ export default function AddDODialog({ open, onOpenChange, onAdd }: Props) {
                         <SelectValue placeholder="Pilih produk" />
                       </SelectTrigger>
                       <SelectContent>
-                        {mockProducts.map((p) => (
+                        {products.map((p) => (
                           <SelectItem key={p.id} value={p.id}>{p.alias} ({p.unit})</SelectItem>
                         ))}
                       </SelectContent>

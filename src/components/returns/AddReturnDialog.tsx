@@ -10,7 +10,8 @@ import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
 } from "@/components/ui/select";
 import { Plus, Trash2 } from "lucide-react";
-import { mockSuppliers, mockCustomers, mockProducts, formatRupiah } from "@/lib/mock-data";
+import { formatRupiah } from "@/lib/mock-data";
+import { useSuppliers, useCustomers, useProducts } from "@/lib/store";
 import type { ReturnOrder, ReturnItem, ReturnType } from "@/lib/return-data";
 
 interface Props {
@@ -25,13 +26,16 @@ interface DraftItem {
 }
 
 export default function AddReturnDialog({ open, onOpenChange, onAdd }: Props) {
+  const [suppliers] = useSuppliers();
+  const [customers] = useCustomers();
+  const [products] = useProducts();
   const [returnType, setReturnType] = useState<ReturnType>("Supplier");
   const [contactId, setContactId] = useState("");
   const [referenceNumber, setReferenceNumber] = useState("");
   const [reason, setReason] = useState("");
   const [items, setItems] = useState<DraftItem[]>([{ productId: "", quantity: "" }]);
 
-  const contacts = returnType === "Supplier" ? mockSuppliers : mockCustomers;
+  const contacts = returnType === "Supplier" ? suppliers : customers;
 
   const addRow = () => setItems((prev) => [...prev, { productId: "", quantity: "" }]);
   const removeRow = (i: number) => {
@@ -50,7 +54,7 @@ export default function AddReturnDialog({ open, onOpenChange, onAdd }: Props) {
     const returnNumber = `RTN-${new Date().getFullYear()}-${String(Date.now()).slice(-3)}`;
 
     const returnItems: ReturnItem[] = items.map((draft, i) => {
-      const product = mockProducts.find((p) => p.id === draft.productId)!;
+      const product = products.find((p) => p.id === draft.productId)!;
       return {
         id: `ri-new-${Date.now()}-${i}`,
         productId: product.id,
@@ -138,7 +142,7 @@ export default function AddReturnDialog({ open, onOpenChange, onAdd }: Props) {
               </Button>
             </div>
             {items.map((item, index) => {
-              const product = mockProducts.find((p) => p.id === item.productId);
+              const product = products.find((p) => p.id === item.productId);
               return (
                 <div key={index} className="grid grid-cols-[1fr_80px_80px_36px] gap-2 items-end">
                   <div className="space-y-1">
@@ -146,7 +150,7 @@ export default function AddReturnDialog({ open, onOpenChange, onAdd }: Props) {
                     <Select value={item.productId} onValueChange={(v) => updateItem(index, "productId", v)}>
                       <SelectTrigger className="text-sm"><SelectValue placeholder="Pilih produk" /></SelectTrigger>
                       <SelectContent>
-                        {mockProducts.map((p) => (
+                        {products.map((p) => (
                           <SelectItem key={p.id} value={p.id}>{p.alias} ({p.unit})</SelectItem>
                         ))}
                       </SelectContent>

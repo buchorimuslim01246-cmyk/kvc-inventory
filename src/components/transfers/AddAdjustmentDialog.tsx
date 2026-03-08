@@ -10,8 +10,7 @@ import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
 } from "@/components/ui/select";
 import { Plus, Trash2 } from "lucide-react";
-import { mockProducts } from "@/lib/mock-data";
-import { mockWarehouses } from "@/lib/warehouse-data";
+import { useProducts, useWarehouses } from "@/lib/store";
 import type { StockAdjustment, AdjustmentItem, AdjustmentType } from "@/lib/transfer-data";
 
 interface Props {
@@ -27,6 +26,8 @@ interface DraftItem {
 }
 
 export default function AddAdjustmentDialog({ open, onOpenChange, onAdd }: Props) {
+  const [products] = useProducts();
+  const [warehouses] = useWarehouses();
   const [warehouseId, setWarehouseId] = useState("");
   const [adjType, setAdjType] = useState<AdjustmentType>("Pengurangan");
   const [notes, setNotes] = useState("");
@@ -45,11 +46,11 @@ export default function AddAdjustmentDialog({ open, onOpenChange, onAdd }: Props
 
   const handleSubmit = () => {
     if (!isValid) return;
-    const warehouse = mockWarehouses.find((w) => w.id === warehouseId);
+    const warehouse = warehouses.find((w) => w.id === warehouseId);
     const adjustmentNumber = `ADJ-${new Date().getFullYear()}-${String(Date.now()).slice(-3)}`;
 
     const adjItems: AdjustmentItem[] = items.map((draft, i) => {
-      const product = mockProducts.find((p) => p.id === draft.productId)!;
+      const product = products.find((p) => p.id === draft.productId)!;
       return {
         id: `ai-new-${Date.now()}-${i}`,
         productId: product.id,
@@ -97,7 +98,7 @@ export default function AddAdjustmentDialog({ open, onOpenChange, onAdd }: Props
               <Select value={warehouseId} onValueChange={setWarehouseId}>
                 <SelectTrigger><SelectValue placeholder="Pilih gudang" /></SelectTrigger>
                 <SelectContent>
-                  {mockWarehouses.map((w) => (
+                  {warehouses.map((w) => (
                     <SelectItem key={w.id} value={w.id}>{w.name}</SelectItem>
                   ))}
                 </SelectContent>
@@ -136,7 +137,7 @@ export default function AddAdjustmentDialog({ open, onOpenChange, onAdd }: Props
                     <Select value={item.productId} onValueChange={(v) => updateItem(index, "productId", v)}>
                       <SelectTrigger className="text-sm"><SelectValue placeholder="Pilih produk" /></SelectTrigger>
                       <SelectContent>
-                        {mockProducts.map((p) => (
+                        {products.map((p) => (
                           <SelectItem key={p.id} value={p.id}>{p.alias} ({p.unit})</SelectItem>
                         ))}
                       </SelectContent>
