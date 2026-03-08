@@ -23,6 +23,9 @@ const journalTypeColors: Record<string, string> = {
 export default function Reports() {
   const [tab, setTab] = useState("inventory");
   const [search, setSearch] = useState("");
+  const [rekapMonth, setRekapMonth] = useState(() => String(new Date().getMonth() + 1).padStart(2, "0"));
+  const [rekapYear, setRekapYear] = useState(() => String(new Date().getFullYear()));
+  const [expandedCustomer, setExpandedCustomer] = useState<string | null>(null);
 
   const journal = useMemo(() => generateJournal(), []);
 
