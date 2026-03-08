@@ -722,6 +722,7 @@ export default function Reports() {
               onYearChange={setRekapYear}
               expandedCustomer={expandedCustomer}
               onToggleCustomer={(id) => setExpandedCustomer((prev) => prev === id ? null : id)}
+              deliveryOrders={deliveryOrders}
             />
           </TabsContent>
         </Tabs>
