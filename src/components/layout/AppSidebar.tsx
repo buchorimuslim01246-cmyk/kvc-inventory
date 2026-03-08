@@ -11,7 +11,7 @@ import {
 const navItems = [
   { icon: LayoutDashboard, label: "Dashboard", path: "/" },
   { icon: Package, label: "Produk", path: "/produk" },
-  { icon: ClipboardList, label: "Barang Masuk", path: "/inbound", disabled: true },
+  { icon: ClipboardList, label: "Barang Masuk", path: "/inbound" },
   { icon: BarChart3, label: "Stock Opname", path: "/opname", disabled: true },
   { icon: Settings, label: "Pengaturan", path: "/pengaturan", disabled: true },
 ];
