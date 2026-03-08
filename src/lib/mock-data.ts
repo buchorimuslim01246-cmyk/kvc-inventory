@@ -140,6 +140,29 @@ export function formatRupiah(amount: number): string {
   }).format(amount);
 }
 
+// ---- Supplier Types & Mock Data ----
+
+export interface Supplier {
+  id: string;
+  name: string;
+  phone: string;
+  address: string;
+  notes: string;
+  createdAt: string;
+}
+
+export const mockSuppliers: Supplier[] = [
+  { id: "sup-001", name: "CV Busana Syari", phone: "081234567890", address: "Jl. Tekstil No. 12, Bandung", notes: "Supplier utama gamis & abaya", createdAt: "2024-04-01" },
+  { id: "sup-002", name: "UD Kain Makmur", phone: "081298765432", address: "Jl. Pasar Baru No. 5, Jakarta", notes: "Khimar & hijab", createdAt: "2024-04-05" },
+  { id: "sup-003", name: "PT Textile Nusantara", phone: "081355566677", address: "Jl. Industri Raya No. 88, Surabaya", notes: "Kain premium import", createdAt: "2024-04-10" },
+  { id: "sup-004", name: "Toko Kain Pasar Tanah Abang", phone: "081211122233", address: "Blok A Lt. 3, Pasar Tanah Abang, Jakarta", notes: "", createdAt: "2024-04-12" },
+  { id: "sup-005", name: "CV Jahit Berkah", phone: "081377788899", address: "Jl. Konveksi No. 7, Solo", notes: "Jasa jahit & supply bahan", createdAt: "2024-04-15" },
+];
+
+export function getSupplierById(id: string): Supplier | undefined {
+  return mockSuppliers.find((s) => s.id === id);
+}
+
 // ---- Inbound Order Types & Mock Data ----
 
 export type InboundStatus = "Draft" | "Received" | "Cancelled";
@@ -159,6 +182,7 @@ export interface InboundItem {
 export interface InboundOrder {
   id: string;
   orderNumber: string;
+  supplierId: string;
   supplierName: string;
   status: InboundStatus;
   items: InboundItem[];
@@ -167,18 +191,11 @@ export interface InboundOrder {
   receivedAt?: string;
 }
 
-export const SUPPLIERS = [
-  "CV Busana Syari",
-  "UD Kain Makmur",
-  "PT Textile Nusantara",
-  "Toko Kain Pasar Tanah Abang",
-  "CV Jahit Berkah",
-];
-
 export const mockInboundOrders: InboundOrder[] = [
   {
     id: "inb-001",
     orderNumber: "INB-2024-001",
+    supplierId: "sup-001",
     supplierName: "CV Busana Syari",
     status: "Received",
     createdAt: "2024-05-08",
@@ -193,6 +210,7 @@ export const mockInboundOrders: InboundOrder[] = [
   {
     id: "inb-002",
     orderNumber: "INB-2024-002",
+    supplierId: "sup-002",
     supplierName: "UD Kain Makmur",
     status: "Received",
     createdAt: "2024-05-11",
@@ -206,6 +224,7 @@ export const mockInboundOrders: InboundOrder[] = [
   {
     id: "inb-003",
     orderNumber: "INB-2024-003",
+    supplierId: "sup-003",
     supplierName: "PT Textile Nusantara",
     status: "Draft",
     createdAt: "2024-05-20",
