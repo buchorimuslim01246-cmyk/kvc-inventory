@@ -67,7 +67,7 @@ export default function AppSidebar() {
 
       {/* Footer */}
       <div className="px-5 py-4 border-t border-sidebar-border">
-        <p className="text-xs text-sidebar-muted">v1.0 — Tahap 1</p>
+        <p className="text-xs text-sidebar-muted">v1.0 — Tahap 2</p>
       </div>
     </aside>
   );
