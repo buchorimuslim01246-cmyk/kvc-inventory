@@ -124,6 +124,7 @@ export default function ProductDetail() {
         open={addOpen}
         onOpenChange={setAddOpen}
         productName={product.name}
+        productAlias={product.aliasName}
         onAdd={handleAddVariant}
       />
 
