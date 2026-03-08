@@ -369,7 +369,7 @@ export default function Reports() {
         <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
           <div className="stat-card">
             <div className="flex items-center gap-2 text-muted-foreground text-sm"><Package className="h-4 w-4" />Total Produk</div>
-            <p className="text-xl font-bold text-foreground mt-1">{mockProducts.length}</p>
+            <p className="text-xl font-bold text-foreground mt-1">{products.length}</p>
           </div>
           <div className="stat-card">
             <div className="flex items-center gap-2 text-muted-foreground text-sm"><FileBarChart className="h-4 w-4" />Nilai Stok</div>
