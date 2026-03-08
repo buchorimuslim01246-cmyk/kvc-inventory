@@ -36,10 +36,17 @@ export default function Returns() {
   return (
     <AppLayout>
       <div className="space-y-6">
-        <div>
-          <h1 className="page-header">Retur Barang</h1>
-          <p className="page-subheader mt-1">Kelola retur ke supplier dan dari customer</p>
+        <div className="flex items-center justify-between">
+          <div>
+            <h1 className="page-header">Retur Barang</h1>
+            <p className="page-subheader mt-1">Kelola retur ke supplier dan dari customer</p>
+          </div>
+          <Button onClick={() => setShowAdd(true)} className="gap-1.5">
+            <Plus className="h-4 w-4" /> Buat Retur
+          </Button>
         </div>
+
+        <AddReturnDialog open={showAdd} onOpenChange={setShowAdd} onAdd={(order) => setReturns((prev) => [order, ...prev])} />
 
         <Tabs value={tab} onValueChange={setTab}>
           <TabsList>
