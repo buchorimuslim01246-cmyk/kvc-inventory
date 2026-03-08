@@ -173,6 +173,17 @@ export default function Reports() {
               </div>
             </div>
           </TabsContent>
+
+          <TabsContent value="rekap-do" className="mt-4 space-y-4">
+            <RekapDOBulanan
+              month={rekapMonth}
+              year={rekapYear}
+              onMonthChange={setRekapMonth}
+              onYearChange={setRekapYear}
+              expandedCustomer={expandedCustomer}
+              onToggleCustomer={(id) => setExpandedCustomer((prev) => prev === id ? null : id)}
+            />
+          </TabsContent>
         </Tabs>
       </div>
     </AppLayout>
