@@ -61,6 +61,7 @@ export const mockProducts: Product[] = [
   {
     id: "prod-002",
     name: "Khimar Zafira Jumbo",
+    aliasName: "KZJ",
     category: "Khimar",
     createdAt: "2024-05-12",
     variants: [
