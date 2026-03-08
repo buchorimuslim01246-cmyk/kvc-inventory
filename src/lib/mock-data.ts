@@ -219,3 +219,91 @@ export function getInboundTotal(order: InboundOrder): number {
 export function getInboundTotalQty(order: InboundOrder): number {
   return order.items.reduce((sum, item) => sum + item.quantity, 0);
 }
+
+// ---- Stock Opname Types & Mock Data ----
+
+export type OpnameStatus = "Dalam Proses" | "Menunggu Approval" | "Disetujui" | "Ditolak";
+
+export interface OpnameItem {
+  id: string;
+  productId: string;
+  productName: string;
+  variantId: string;
+  color: string;
+  size: string;
+  sku: string;
+  systemStock: number;
+  physicalStock: number | null;
+}
+
+export interface OpnameSession {
+  id: string;
+  sessionNumber: string;
+  status: OpnameStatus;
+  createdAt: string;
+  completedAt?: string;
+  approvedAt?: string;
+  notes: string;
+  items: OpnameItem[];
+}
+
+function buildOpnameItems(): OpnameItem[] {
+  return mockProducts.flatMap((p) =>
+    p.variants.map((v) => ({
+      id: `oi-${v.id}`,
+      productId: p.id,
+      productName: p.name,
+      variantId: v.id,
+      color: v.color,
+      size: v.size,
+      sku: v.sku,
+      systemStock: v.stockQuantity,
+      physicalStock: null,
+    }))
+  );
+}
+
+export const mockOpnameSessions: OpnameSession[] = [
+  {
+    id: "opn-001",
+    sessionNumber: "OPN-2024-W20",
+    status: "Disetujui",
+    createdAt: "2024-05-13",
+    completedAt: "2024-05-13",
+    approvedAt: "2024-05-14",
+    notes: "Opname mingguan rutin",
+    items: [
+      { id: "oi-a1", productId: "prod-001", productName: "Gamis Aisyah Premium", variantId: "var-001", color: "Hitam", size: "M", sku: "GAP-HTM-M", systemStock: 15, physicalStock: 15 },
+      { id: "oi-a2", productId: "prod-001", productName: "Gamis Aisyah Premium", variantId: "var-002", color: "Hitam", size: "L", sku: "GAP-HTM-L", systemStock: 12, physicalStock: 11 },
+      { id: "oi-a3", productId: "prod-002", productName: "Khimar Zafira Jumbo", variantId: "var-007", color: "Hitam", size: "All Size", sku: "KZJ-HTM-AS", systemStock: 25, physicalStock: 25 },
+    ],
+  },
+  {
+    id: "opn-002",
+    sessionNumber: "OPN-2024-W21",
+    status: "Menunggu Approval",
+    createdAt: "2024-05-20",
+    completedAt: "2024-05-20",
+    notes: "Ada selisih di tunik",
+    items: [
+      { id: "oi-b1", productId: "prod-003", productName: "Tunik Khadijah Daily", variantId: "var-010", color: "Sage Green", size: "S", sku: "TKD-SGR-S", systemStock: 5, physicalStock: 4 },
+      { id: "oi-b2", productId: "prod-003", productName: "Tunik Khadijah Daily", variantId: "var-011", color: "Sage Green", size: "M", sku: "TKD-SGR-M", systemStock: 0, physicalStock: 0 },
+      { id: "oi-b3", productId: "prod-003", productName: "Tunik Khadijah Daily", variantId: "var-012", color: "Abu-abu", size: "L", sku: "TKD-ABU-L", systemStock: 3, physicalStock: 2 },
+      { id: "oi-b4", productId: "prod-003", productName: "Tunik Khadijah Daily", variantId: "var-013", color: "Cream", size: "M", sku: "TKD-CRM-M", systemStock: 11, physicalStock: 11 },
+    ],
+  },
+];
+
+export function getOpnameDiscrepancies(session: OpnameSession): OpnameItem[] {
+  return session.items.filter(
+    (item) => item.physicalStock !== null && item.physicalStock !== item.systemStock
+  );
+}
+
+export function getOpnameTotalItems(session: OpnameSession): number {
+  return session.items.length;
+}
+
+export function getOpnameCountedItems(session: OpnameSession): number {
+  return session.items.filter((item) => item.physicalStock !== null).length;
+}

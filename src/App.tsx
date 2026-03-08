@@ -8,6 +8,8 @@ import Products from "./pages/Products";
 import ProductDetail from "./pages/ProductDetail";
 import Inbound from "./pages/Inbound";
 import InboundDetail from "./pages/InboundDetail";
+import Opname from "./pages/Opname";
+import OpnameDetail from "./pages/OpnameDetail";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -24,6 +26,8 @@ const App = () => (
           <Route path="/produk/:id" element={<ProductDetail />} />
           <Route path="/inbound" element={<Inbound />} />
           <Route path="/inbound/:id" element={<InboundDetail />} />
+          <Route path="/opname" element={<Opname />} />
+          <Route path="/opname/:id" element={<OpnameDetail />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
