@@ -1,6 +1,4 @@
-import { mockInboundOrders, mockDeliveryOrders, mockOpnameSessions } from "./mock-data";
-import { mockReturns } from "./return-data";
-import { mockTransfers, mockAdjustments } from "./transfer-data";
+import { getInboundOrders, getDeliveryOrders, getOpnameSessions, getReturns, getTransfers, getAdjustments } from "./store";
 
 export type JournalType = "Inbound" | "Outbound (DO)" | "Retur Supplier" | "Retur Customer" | "Transfer Masuk" | "Transfer Keluar" | "Adjustment" | "Stock Opname";
 
@@ -22,7 +20,7 @@ export function generateJournal(): JournalEntry[] {
   const entries: JournalEntry[] = [];
 
   // Inbound orders (received)
-  mockInboundOrders
+  getInboundOrders()
     .filter((o) => o.status === "Received")
     .forEach((o) => {
       o.items.forEach((item) => {
@@ -43,7 +41,7 @@ export function generateJournal(): JournalEntry[] {
     });
 
   // DO (delivered)
-  mockDeliveryOrders
+  getDeliveryOrders()
     .filter((o) => o.status === "Diterima" || o.status === "Dikirim")
     .forEach((o) => {
       o.items.forEach((item) => {
@@ -64,7 +62,7 @@ export function generateJournal(): JournalEntry[] {
     });
 
   // Returns
-  mockReturns
+  getReturns()
     .filter((r) => r.status === "Selesai" || r.status === "Diproses")
     .forEach((r) => {
       r.items.forEach((item) => {
@@ -86,7 +84,7 @@ export function generateJournal(): JournalEntry[] {
     });
 
   // Transfers
-  mockTransfers
+  getTransfers()
     .filter((t) => t.status === "Diterima" || t.status === "Dalam Pengiriman")
     .forEach((t) => {
       t.items.forEach((item) => {
@@ -120,7 +118,7 @@ export function generateJournal(): JournalEntry[] {
     });
 
   // Adjustments
-  mockAdjustments.forEach((a) => {
+  getAdjustments().forEach((a) => {
     a.items.forEach((item) => {
       const isAdd = a.type === "Penambahan";
       entries.push({
@@ -140,7 +138,7 @@ export function generateJournal(): JournalEntry[] {
   });
 
   // Stock Opname (approved sessions with discrepancies)
-  mockOpnameSessions
+  getOpnameSessions()
     .filter((s) => s.status === "Disetujui")
     .forEach((s) => {
       s.items.forEach((item) => {
