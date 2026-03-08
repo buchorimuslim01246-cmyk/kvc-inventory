@@ -1,18 +1,16 @@
 import AppLayout from "@/components/layout/AppLayout";
 import StatsCard from "@/components/dashboard/StatsCard";
 import LowStockTable from "@/components/dashboard/LowStockTable";
-import {
-  getTotalStock,
-  getTotalProducts,
-  getLowStockProducts,
-  getOutOfStockProducts,
-  getStockValue,
-  formatRupiah,
-} from "@/lib/mock-data";
+import { formatRupiah } from "@/lib/mock-data";
+import { useProducts } from "@/lib/store";
 import { Package, Layers, AlertTriangle, Wallet } from "lucide-react";
 
 const Dashboard = () => {
-  const lowCount = getLowStockProducts().length + getOutOfStockProducts().length;
+  const [products] = useProducts();
+
+  const totalStock = products.reduce((sum, p) => sum + p.stockBalance, 0);
+  const stockValue = products.reduce((sum, p) => sum + p.stockBalance * p.buyPrice, 0);
+  const lowCount = products.filter((p) => p.stockBalance === 0 || (p.stockBalance > 0 && p.stockBalance <= 5)).length;
 
   return (
     <AppLayout>
@@ -23,10 +21,10 @@ const Dashboard = () => {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <StatsCard icon={Package} label="Total Produk" value={getTotalProducts()} subtitle="item" />
-          <StatsCard icon={Layers} label="Total Stok" value={getTotalStock().toLocaleString("id-ID")} subtitle="unit" />
+          <StatsCard icon={Package} label="Total Produk" value={products.length} subtitle="item" />
+          <StatsCard icon={Layers} label="Total Stok" value={totalStock.toLocaleString("id-ID")} subtitle="unit" />
           <StatsCard icon={AlertTriangle} label="Perlu Restock" value={lowCount} subtitle="item" variant={lowCount > 0 ? "warning" : "default"} />
-          <StatsCard icon={Wallet} label="Nilai Stok" value={formatRupiah(getStockValue())} />
+          <StatsCard icon={Wallet} label="Nilai Stok" value={formatRupiah(stockValue)} />
         </div>
 
         <div className="bg-card rounded-xl border border-border/60 shadow-sm">

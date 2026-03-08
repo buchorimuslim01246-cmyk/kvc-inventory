@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import AppLayout from "@/components/layout/AppLayout";
-import { mockInboundOrders, formatRupiah, getInboundTotal, getInboundTotalQty, type InboundOrder, type InboundStatus } from "@/lib/mock-data";
+import { formatRupiah, getInboundTotal, getInboundTotalQty, type InboundOrder, type InboundStatus } from "@/lib/mock-data";
+import { useInboundOrders } from "@/lib/store";
 import { ArrowLeft, CheckCircle2, XCircle, FileText, AlertTriangle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -19,8 +20,8 @@ const statusConfig: Record<InboundStatus, { label: string; className: string; ic
 
 export default function InboundDetail() {
   const { id } = useParams<{ id: string }>();
-  const initialOrder = mockInboundOrders.find((o) => o.id === id);
-  const [order, setOrder] = useState<InboundOrder | undefined>(initialOrder);
+  const [allOrders, setAllOrders] = useInboundOrders();
+  const order = allOrders.find((o) => o.id === id);
   const [confirmReceive, setConfirmReceive] = useState(false);
   const [confirmCancel, setConfirmCancel] = useState(false);
 
@@ -38,9 +39,13 @@ export default function InboundDetail() {
   const status = statusConfig[order.status];
   const StatusIcon = status.icon;
 
+  const updateOrder = (updated: InboundOrder) => {
+    setAllOrders((prev) => prev.map((o) => o.id === updated.id ? updated : o));
+  };
+
   const handleReceive = () => {
     const today = new Date().toISOString().slice(0, 10);
-    setOrder({ ...order, status: "Received", receivedAt: today });
+    updateOrder({ ...order, status: "Received", receivedAt: today });
     const stockChanges = order.items.map((item) => `+${item.quantity} ${item.alias} (${item.unit})`);
     toast({
       title: "✅ Barang Diterima",
@@ -57,7 +62,7 @@ export default function InboundDetail() {
   };
 
   const handleCancelOrder = () => {
-    setOrder({ ...order, status: "Cancelled" });
+    updateOrder({ ...order, status: "Cancelled" });
     toast({ title: "Pesanan Dibatalkan", description: `${order.orderNumber} telah dibatalkan.` });
     setConfirmCancel(false);
   };
