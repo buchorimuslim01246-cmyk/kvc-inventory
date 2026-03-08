@@ -73,6 +73,7 @@ export const mockProducts: Product[] = [
   {
     id: "prod-003",
     name: "Tunik Khadijah Daily",
+    aliasName: "TKD",
     category: "Tunik",
     createdAt: "2024-05-15",
     variants: [
