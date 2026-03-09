@@ -10,9 +10,9 @@ import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
 } from "@/components/ui/select";
 import { Plus, Trash2 } from "lucide-react";
-import { formatRupiah } from "@/lib/mock-data";
+import { formatRupiah } from "@/lib/calculations";
 import { useSuppliers, useCustomers, useProducts } from "@/lib/store";
-import type { ReturnOrder, ReturnItem, ReturnType } from "@/lib/return-data";
+import type { ReturnOrder, ReturnItem, ReturnType } from "@/lib/types";
 
 interface Props {
   open: boolean;

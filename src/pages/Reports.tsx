@@ -1,7 +1,8 @@
 import React, { useState, useMemo } from "react";
 import { format } from "date-fns";
 import AppLayout from "@/components/layout/AppLayout";
-import { formatRupiah, type DeliveryOrder } from "@/lib/mock-data";
+import { formatRupiah } from "@/lib/calculations";
+import type { DeliveryOrder } from "@/lib/types";
 import { useProducts, useDeliveryOrders } from "@/lib/store";
 import { generateJournal } from "@/lib/journal-data";
 import { Search, FileBarChart, ArrowDownUp, Package, TrendingUp, TrendingDown, Users, ChevronDown, ChevronRight, Printer, ClipboardList, CalendarIcon, X, Download } from "lucide-react";

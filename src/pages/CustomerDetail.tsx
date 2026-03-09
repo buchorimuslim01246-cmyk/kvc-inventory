@@ -1,6 +1,7 @@
 import { useParams, Link } from "react-router-dom";
 import AppLayout from "@/components/layout/AppLayout";
-import { formatRupiah, getDOTotal, getDOTotalQty, type DOStatus } from "@/lib/mock-data";
+import { formatRupiah, getDOTotal, getDOTotalQty } from "@/lib/calculations";
+import type { DOStatus } from "@/lib/types";
 import { useCustomers, useDeliveryOrders } from "@/lib/store";
 import { ArrowLeft, Phone, MapPin, User, Truck } from "lucide-react";
 import { Badge } from "@/components/ui/badge";

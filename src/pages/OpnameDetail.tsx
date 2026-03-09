@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import AppLayout from "@/components/layout/AppLayout";
-import { getOpnameDiscrepancies, getOpnameTotalItems, getOpnameCountedItems, type OpnameSession, type OpnameStatus } from "@/lib/mock-data";
+import { getOpnameDiscrepancies, getOpnameTotalItems, getOpnameCountedItems } from "@/lib/calculations";
+import type { OpnameSession, OpnameStatus } from "@/lib/types";
 import { useOpnameSessions } from "@/lib/store";
 import { ArrowLeft, CheckCircle2, XCircle, Clock, AlertTriangle, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";

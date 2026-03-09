@@ -1,8 +1,9 @@
 import { useSyncExternalStore, useCallback } from "react";
-import { mockProducts, mockSuppliers, mockCustomers, mockInboundOrders, mockDeliveryOrders, mockOpnameSessions, type Product, type Supplier, type Customer, type InboundOrder, type DeliveryOrder, type OpnameSession } from "./mock-data";
-import { mockReturns, type ReturnOrder } from "./return-data";
-import { mockTransfers, mockAdjustments, type StockTransfer, type StockAdjustment } from "./transfer-data";
-import { mockWarehouses, type Warehouse } from "./warehouse-data";
+import { mockProducts, mockSuppliers, mockCustomers, mockInboundOrders, mockDeliveryOrders, mockOpnameSessions } from "./mock-data";
+import { mockReturns } from "./return-data";
+import { mockTransfers, mockAdjustments } from "./transfer-data";
+import { mockWarehouses } from "./warehouse-data";
+import type { Product, Supplier, Customer, InboundOrder, DeliveryOrder, OpnameSession, ReturnOrder } from "./types";
 
 // ---- Generic localStorage store with event-based reactivity ----
 
@@ -119,9 +120,9 @@ export function useInboundOrders() { return useStore<InboundOrder>("inboundOrder
 export function useDeliveryOrders() { return useStore<DeliveryOrder>("deliveryOrders"); }
 export function useOpnameSessions() { return useStore<OpnameSession>("opnameSessions"); }
 export function useReturns() { return useStore<ReturnOrder>("returns"); }
-export function useTransfers() { return useStore<StockTransfer>("transfers"); }
-export function useAdjustments() { return useStore<StockAdjustment>("adjustments"); }
-export function useWarehouses() { return useStore<Warehouse>("warehouses"); }
+export function useTransfers() { return useStore<any>("transfers"); }
+export function useAdjustments() { return useStore<any>("adjustments"); }
+export function useWarehouses() { return useStore<any>("warehouses"); }
 
 // ---- Read-only (non-hook) getters for use outside React ----
 
@@ -132,6 +133,6 @@ export function getInboundOrders() { return read<InboundOrder>("inboundOrders");
 export function getDeliveryOrders() { return read<DeliveryOrder>("deliveryOrders"); }
 export function getOpnameSessions() { return read<OpnameSession>("opnameSessions"); }
 export function getReturns() { return read<ReturnOrder>("returns"); }
-export function getTransfers() { return read<StockTransfer>("transfers"); }
-export function getAdjustments() { return read<StockAdjustment>("adjustments"); }
-export function getWarehouses() { return read<Warehouse>("warehouses"); }
+export function getTransfers() { return read<any>("transfers"); }
+export function getAdjustments() { return read<any>("adjustments"); }
+export function getWarehouses() { return read<any>("warehouses"); }

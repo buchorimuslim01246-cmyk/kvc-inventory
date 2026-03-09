@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import AppLayout from "@/components/layout/AppLayout";
-import { getReturnTotal, getReturnTotalQty, type ReturnOrder, type ReturnStatus } from "@/lib/return-data";
-import { formatRupiah } from "@/lib/mock-data";
+import { formatRupiah, getReturnTotal, getReturnTotalQty } from "@/lib/calculations";
+import type { ReturnOrder, ReturnStatus } from "@/lib/types";
 import { useReturns } from "@/lib/store";
 import { Search, ChevronRight, RotateCcw, FileText, Loader2, CheckCircle2, XCircle, Plus } from "lucide-react";
 import { Input } from "@/components/ui/input";
