@@ -16,9 +16,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { PRODUCT_CATEGORIES, UNITS } from "@/lib/types";
 import type { Product } from "@/lib/types";
-import { useProducts } from "@/lib/store";
+import { useProducts, useProductCategories, useProductUnits } from "@/lib/store";
 
 interface Props {
   open: boolean;
