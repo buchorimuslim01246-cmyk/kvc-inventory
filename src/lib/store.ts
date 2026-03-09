@@ -150,6 +150,8 @@ export function useReturns() { return useStore<ReturnOrder>("returns"); }
 export function useTransfers() { return useStore<any>("transfers"); }
 export function useAdjustments() { return useStore<any>("adjustments"); }
 export function useWarehouses() { return useStore<any>("warehouses"); }
+export function useProductCategories() { return useStore<ProductCategory>("productCategories"); }
+export function useProductUnits() { return useStore<ProductUnit>("productUnits"); }
 
 // ---- Read-only (non-hook) getters for use outside React ----
 
@@ -163,3 +165,5 @@ export function getReturns() { return read<ReturnOrder>("returns"); }
 export function getTransfers() { return read<any>("transfers"); }
 export function getAdjustments() { return read<any>("adjustments"); }
 export function getWarehouses() { return read<any>("warehouses"); }
+export function getProductCategories() { return read<ProductCategory>("productCategories"); }
+export function getProductUnits() { return read<ProductUnit>("productUnits"); }
