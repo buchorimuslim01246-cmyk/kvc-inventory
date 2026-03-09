@@ -72,14 +72,19 @@ function write<T>(key: StoreKey, data: T[]) {
   notify(key);
 }
 
-// ---- Reset all data to seed ----
+// ---- Reset all data ----
+// NOTE: "Reset" sekarang mengosongkan seluruh data (bukan kembali ke seed),
+// supaya aplikasi tidak pernah kembali memakai mock/seeding setelah reset.
 export function resetAllToSeed() {
   const allKeys = Object.keys(seeds) as StoreKey[];
   allKeys.forEach((key) => {
-    localStorage.removeItem(getKey(key));
-    cache.delete(key);
+    const empty: unknown[] = [];
+    cache.set(key, empty);
+    localStorage.setItem(getKey(key), JSON.stringify(empty));
+    notify(key);
   });
 }
+
 
 // ---- React hook ----
 
