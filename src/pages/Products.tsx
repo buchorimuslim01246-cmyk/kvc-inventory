@@ -3,15 +3,21 @@ import AppLayout from "@/components/layout/AppLayout";
 import { formatRupiah, getMargin } from "@/lib/calculations";
 import type { Product } from "@/lib/types";
 import { useProducts } from "@/lib/store";
-import { Plus, Search, Package } from "lucide-react";
+import { Plus, Search, Package, Pencil, Trash2 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import AddProductDialog from "@/components/products/AddProductDialog";
+import {
+  AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
+  AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
+import { toast } from "sonner";
 
 export default function Products() {
   const [search, setSearch] = useState("");
   const [dialogOpen, setDialogOpen] = useState(false);
+  const [editProduct, setEditProduct] = useState<Product | null>(null);
   const [products, setProducts] = useProducts();
 
   const filtered = products.filter(
@@ -21,8 +27,30 @@ export default function Products() {
       p.category.toLowerCase().includes(search.toLowerCase())
   );
 
-  const handleAddProduct = (product: Product) => {
-    setProducts((prev) => [product, ...prev]);
+  const handleSave = (product: Product) => {
+    if (editProduct) {
+      setProducts((prev) => prev.map((p) => (p.id === product.id ? product : p)));
+      toast.success("Produk berhasil diperbarui");
+    } else {
+      setProducts((prev) => [product, ...prev]);
+      toast.success("Produk berhasil ditambahkan");
+    }
+    setEditProduct(null);
+  };
+
+  const handleDelete = (id: string) => {
+    setProducts((prev) => prev.filter((p) => p.id !== id));
+    toast.success("Produk berhasil dihapus");
+  };
+
+  const handleEdit = (product: Product) => {
+    setEditProduct(product);
+    setDialogOpen(true);
+  };
+
+  const handleDialogChange = (open: boolean) => {
+    setDialogOpen(open);
+    if (!open) setEditProduct(null);
   };
 
   return (
@@ -33,7 +61,7 @@ export default function Products() {
             <h1 className="page-header">Master Produk</h1>
             <p className="page-subheader mt-1">Kelola semua item inventaris</p>
           </div>
-          <Button onClick={() => setDialogOpen(true)} className="gap-2">
+          <Button onClick={() => { setEditProduct(null); setDialogOpen(true); }} className="gap-2">
             <Plus className="h-4 w-4" />
             Tambah Produk
           </Button>
@@ -68,6 +96,7 @@ export default function Products() {
                     <th className="text-right py-3 px-4 font-medium text-muted-foreground">Harga Jual</th>
                     <th className="text-right py-3 px-4 font-medium text-muted-foreground">Margin</th>
                     <th className="text-right py-3 px-4 font-medium text-muted-foreground">Stok</th>
+                    <th className="text-center py-3 px-4 font-medium text-muted-foreground">Aksi</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -99,6 +128,46 @@ export default function Products() {
                             <span className="font-semibold text-foreground">{p.stockBalance} {p.unit}</span>
                           )}
                         </td>
+                        <td className="py-3 px-4 text-center">
+                          <div className="flex items-center justify-center gap-1">
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              className="h-7 w-7"
+                              onClick={() => handleEdit(p)}
+                            >
+                              <Pencil className="h-3.5 w-3.5" />
+                            </Button>
+                            <AlertDialog>
+                              <AlertDialogTrigger asChild>
+                                <Button
+                                  variant="ghost"
+                                  size="icon"
+                                  className="h-7 w-7 text-destructive hover:text-destructive"
+                                >
+                                  <Trash2 className="h-3.5 w-3.5" />
+                                </Button>
+                              </AlertDialogTrigger>
+                              <AlertDialogContent>
+                                <AlertDialogHeader>
+                                  <AlertDialogTitle>Hapus Produk</AlertDialogTitle>
+                                  <AlertDialogDescription>
+                                    Yakin ingin menghapus produk "{p.alias}" ({p.sku})? Tindakan ini tidak dapat dibatalkan.
+                                  </AlertDialogDescription>
+                                </AlertDialogHeader>
+                                <AlertDialogFooter>
+                                  <AlertDialogCancel>Batal</AlertDialogCancel>
+                                  <AlertDialogAction
+                                    onClick={() => handleDelete(p.id)}
+                                    className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                                  >
+                                    Hapus
+                                  </AlertDialogAction>
+                                </AlertDialogFooter>
+                              </AlertDialogContent>
+                            </AlertDialog>
+                          </div>
+                        </td>
                       </tr>
                     );
                   })}
@@ -109,7 +178,12 @@ export default function Products() {
         </div>
       </div>
 
-      <AddProductDialog open={dialogOpen} onOpenChange={setDialogOpen} onAdd={handleAddProduct} />
+      <AddProductDialog
+        open={dialogOpen}
+        onOpenChange={handleDialogChange}
+        onSave={handleSave}
+        editProduct={editProduct}
+      />
     </AppLayout>
   );
 }
