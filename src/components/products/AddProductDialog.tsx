@@ -22,10 +22,11 @@ import { useProducts, useProductCategories, useProductUnits } from "@/lib/store"
 interface Props {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  onAdd: (product: Product) => void;
+  onSave: (product: Product) => void;
+  editProduct?: Product | null;
 }
 
-export default function AddProductDialog({ open, onOpenChange, onAdd }: Props) {
+export default function AddProductDialog({ open, onOpenChange, onSave, editProduct }: Props) {
   const [products] = useProducts();
   const [categories] = useProductCategories();
   const [units] = useProductUnits();
@@ -37,34 +38,42 @@ export default function AddProductDialog({ open, onOpenChange, onAdd }: Props) {
   const [buyPrice, setBuyPrice] = useState("");
   const [sellPrice, setSellPrice] = useState("");
 
-  // Auto-generate SKU when dialog opens
+  const isEdit = !!editProduct;
+
   useEffect(() => {
-    if (open) {
+    if (open && editProduct) {
+      setSku(editProduct.sku);
+      setItemName(editProduct.itemName);
+      setAlias(editProduct.alias);
+      setCategory(editProduct.category);
+      setUnit(editProduct.unit);
+      setBuyPrice(editProduct.buyPrice > 0 ? String(editProduct.buyPrice) : "");
+      setSellPrice(editProduct.sellPrice > 0 ? String(editProduct.sellPrice) : "");
+    } else if (open && !editProduct) {
       const nextNumber = products.length + 1;
-      const generatedSku = `IT${String(nextNumber).padStart(5, '0')}`;
-      setSku(generatedSku);
+      setSku(`IT${String(nextNumber).padStart(5, '0')}`);
+      setItemName(""); setAlias(""); setCategory(""); setUnit("");
+      setBuyPrice(""); setSellPrice("");
     }
-  }, [open, products.length]);
+  }, [open, editProduct, products.length]);
 
   const handleSubmit = () => {
     if (!alias.trim() || !category || !unit) return;
 
     const product: Product = {
-      id: `prod-${Date.now()}`,
+      id: editProduct?.id || `prod-${Date.now()}`,
       sku: sku,
       itemName: itemName.trim(),
       alias: alias.trim(),
-      category: category,
+      category,
       unit,
       buyPrice: parseInt(buyPrice) || 0,
       sellPrice: parseInt(sellPrice) || 0,
-      stockBalance: 0,
-      createdAt: new Date().toISOString().slice(0, 10),
+      stockBalance: editProduct?.stockBalance ?? 0,
+      createdAt: editProduct?.createdAt || new Date().toISOString().slice(0, 10),
     };
 
-    onAdd(product);
-    setItemName(""); setAlias(""); setCategory(""); setUnit("");
-    setBuyPrice(""); setSellPrice("");
+    onSave(product);
     onOpenChange(false);
   };
 
@@ -72,7 +81,7 @@ export default function AddProductDialog({ open, onOpenChange, onAdd }: Props) {
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle>Tambah Produk Baru</DialogTitle>
+          <DialogTitle>{isEdit ? "Edit Produk" : "Tambah Produk Baru"}</DialogTitle>
         </DialogHeader>
         <div className="space-y-4 py-2">
           <div className="grid grid-cols-2 gap-4">
@@ -126,7 +135,9 @@ export default function AddProductDialog({ open, onOpenChange, onAdd }: Props) {
         </div>
         <DialogFooter>
           <Button variant="outline" onClick={() => onOpenChange(false)}>Batal</Button>
-          <Button onClick={handleSubmit} disabled={!alias.trim() || !category || !unit}>Simpan</Button>
+          <Button onClick={handleSubmit} disabled={!alias.trim() || !category || !unit}>
+            {isEdit ? "Simpan Perubahan" : "Simpan"}
+          </Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
