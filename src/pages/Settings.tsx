@@ -1,10 +1,13 @@
+import { useState } from "react";
 import AppLayout from "@/components/layout/AppLayout";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Download, Upload, AlertTriangle, RotateCcw } from "lucide-react";
+import { Download, Upload, AlertTriangle, RotateCcw, Settings2, Tags } from "lucide-react";
 import { toast } from "sonner";
 import { useRef } from "react";
 import { resetAllToSeed } from "@/lib/store";
+import ManageCategoriesDialog from "@/components/settings/ManageCategoriesDialog";
+import ManageUnitsDialog from "@/components/settings/ManageUnitsDialog";
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger,
