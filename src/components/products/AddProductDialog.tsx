@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
   Dialog,
   DialogContent,
@@ -18,6 +18,7 @@ import {
 } from "@/components/ui/select";
 import { PRODUCT_CATEGORIES, UNITS } from "@/lib/types";
 import type { Product } from "@/lib/types";
+import { useProducts } from "@/lib/store";
 
 interface Props {
   open: boolean;
@@ -26,6 +27,7 @@ interface Props {
 }
 
 export default function AddProductDialog({ open, onOpenChange, onAdd }: Props) {
+  const [products] = useProducts();
   const [sku, setSku] = useState("");
   const [itemName, setItemName] = useState("");
   const [alias, setAlias] = useState("");
@@ -33,6 +35,15 @@ export default function AddProductDialog({ open, onOpenChange, onAdd }: Props) {
   const [unit, setUnit] = useState("");
   const [buyPrice, setBuyPrice] = useState("");
   const [sellPrice, setSellPrice] = useState("");
+
+  // Auto-generate SKU when dialog opens
+  useEffect(() => {
+    if (open) {
+      const nextNumber = products.length + 1;
+      const generatedSku = `IT${String(nextNumber).padStart(5, '0')}`;
+      setSku(generatedSku);
+    }
+  }, [open, products.length]);
 
   const handleSubmit = () => {
     if (!alias.trim() || !category || !unit) return;
