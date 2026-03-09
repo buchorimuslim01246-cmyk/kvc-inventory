@@ -43,6 +43,7 @@ export interface DOItem {
   unit: string;
   quantity: number;
   sellPrice: number;
+  productId: string; // for compatibility
 }
 
 export interface DeliveryOrder {
