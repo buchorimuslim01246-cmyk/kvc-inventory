@@ -27,6 +27,8 @@ interface Props {
 
 export default function AddProductDialog({ open, onOpenChange, onAdd }: Props) {
   const [products] = useProducts();
+  const [categories] = useProductCategories();
+  const [units] = useProductUnits();
   const [sku, setSku] = useState("");
   const [itemName, setItemName] = useState("");
   const [alias, setAlias] = useState("");
