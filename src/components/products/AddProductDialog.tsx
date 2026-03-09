@@ -16,9 +16,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { PRODUCT_CATEGORIES, UNITS } from "@/lib/types";
 import type { Product } from "@/lib/types";
-import { useProducts } from "@/lib/store";
+import { useProducts, useProductCategories, useProductUnits } from "@/lib/store";
 
 interface Props {
   open: boolean;
@@ -28,6 +27,8 @@ interface Props {
 
 export default function AddProductDialog({ open, onOpenChange, onAdd }: Props) {
   const [products] = useProducts();
+  const [categories] = useProductCategories();
+  const [units] = useProductUnits();
   const [sku, setSku] = useState("");
   const [itemName, setItemName] = useState("");
   const [alias, setAlias] = useState("");
@@ -53,7 +54,7 @@ export default function AddProductDialog({ open, onOpenChange, onAdd }: Props) {
       sku: sku,
       itemName: itemName.trim(),
       alias: alias.trim(),
-      category: category as Product["category"],
+      category: category,
       unit,
       buyPrice: parseInt(buyPrice) || 0,
       sellPrice: parseInt(sellPrice) || 0,
@@ -94,8 +95,8 @@ export default function AddProductDialog({ open, onOpenChange, onAdd }: Props) {
               <Select value={category} onValueChange={setCategory}>
                 <SelectTrigger><SelectValue placeholder="Pilih kategori" /></SelectTrigger>
                 <SelectContent>
-                  {PRODUCT_CATEGORIES.map((c) => (
-                    <SelectItem key={c} value={c}>{c}</SelectItem>
+                  {categories.map((c) => (
+                    <SelectItem key={c.id} value={c.name}>{c.name}</SelectItem>
                   ))}
                 </SelectContent>
               </Select>
@@ -105,8 +106,8 @@ export default function AddProductDialog({ open, onOpenChange, onAdd }: Props) {
               <Select value={unit} onValueChange={setUnit}>
                 <SelectTrigger><SelectValue placeholder="Pilih unit" /></SelectTrigger>
                 <SelectContent>
-                  {UNITS.map((u) => (
-                    <SelectItem key={u} value={u}>{u}</SelectItem>
+                  {units.map((u) => (
+                    <SelectItem key={u.id} value={u.name}>{u.name}</SelectItem>
                   ))}
                 </SelectContent>
               </Select>

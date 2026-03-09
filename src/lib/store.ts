@@ -3,11 +3,11 @@ import { mockProducts, mockSuppliers, mockCustomers, mockInboundOrders, mockDeli
 import { mockReturns } from "./return-data";
 import { mockTransfers, mockAdjustments } from "./transfer-data";
 import { mockWarehouses } from "./warehouse-data";
-import type { Product, Supplier, Customer, InboundOrder, DeliveryOrder, OpnameSession, ReturnOrder } from "./types";
+import type { Product, Supplier, Customer, InboundOrder, DeliveryOrder, OpnameSession, ReturnOrder, ProductCategory, ProductUnit } from "./types";
 
 // ---- Generic localStorage store with event-based reactivity ----
 
-type StoreKey = "products" | "suppliers" | "customers" | "inboundOrders" | "deliveryOrders" | "opnameSessions" | "returns" | "transfers" | "adjustments" | "warehouses";
+type StoreKey = "products" | "suppliers" | "customers" | "inboundOrders" | "deliveryOrders" | "opnameSessions" | "returns" | "transfers" | "adjustments" | "warehouses" | "productCategories" | "productUnits";
 
 const STORAGE_PREFIX = "kvc_";
 
@@ -22,6 +22,28 @@ const seeds: Record<StoreKey, unknown[]> = {
   transfers: mockTransfers,
   adjustments: mockAdjustments,
   warehouses: mockWarehouses,
+  productCategories: [
+    { id: "cat-1", name: "Vegetable", createdAt: "2024-01-01" },
+    { id: "cat-2", name: "Fruit", createdAt: "2024-01-01" },
+    { id: "cat-3", name: "Leaves", createdAt: "2024-01-01" },
+    { id: "cat-4", name: "Dry Goods", createdAt: "2024-01-01" },
+    { id: "cat-5", name: "Seasoning", createdAt: "2024-01-01" },
+    { id: "cat-6", name: "Dairy", createdAt: "2024-01-01" },
+    { id: "cat-7", name: "Meat", createdAt: "2024-01-01" },
+    { id: "cat-8", name: "Seafood", createdAt: "2024-01-01" },
+    { id: "cat-9", name: "Beverage", createdAt: "2024-01-01" },
+    { id: "cat-10", name: "Other", createdAt: "2024-01-01" },
+  ],
+  productUnits: [
+    { id: "unit-1", name: "kg", createdAt: "2024-01-01" },
+    { id: "unit-2", name: "pack", createdAt: "2024-01-01" },
+    { id: "unit-3", name: "pcs", createdAt: "2024-01-01" },
+    { id: "unit-4", name: "gallon", createdAt: "2024-01-01" },
+    { id: "unit-5", name: "btl", createdAt: "2024-01-01" },
+    { id: "unit-6", name: "tin", createdAt: "2024-01-01" },
+    { id: "unit-7", name: "dus", createdAt: "2024-01-01" },
+    { id: "unit-8", name: "ctn", createdAt: "2024-01-01" },
+  ],
 };
 
 // In-memory cache to avoid repeated JSON.parse
@@ -128,6 +150,8 @@ export function useReturns() { return useStore<ReturnOrder>("returns"); }
 export function useTransfers() { return useStore<any>("transfers"); }
 export function useAdjustments() { return useStore<any>("adjustments"); }
 export function useWarehouses() { return useStore<any>("warehouses"); }
+export function useProductCategories() { return useStore<ProductCategory>("productCategories"); }
+export function useProductUnits() { return useStore<ProductUnit>("productUnits"); }
 
 // ---- Read-only (non-hook) getters for use outside React ----
 
@@ -141,3 +165,5 @@ export function getReturns() { return read<ReturnOrder>("returns"); }
 export function getTransfers() { return read<any>("transfers"); }
 export function getAdjustments() { return read<any>("adjustments"); }
 export function getWarehouses() { return read<any>("warehouses"); }
+export function getProductCategories() { return read<ProductCategory>("productCategories"); }
+export function getProductUnits() { return read<ProductUnit>("productUnits"); }

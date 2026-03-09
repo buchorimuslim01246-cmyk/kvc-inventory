@@ -1,11 +1,25 @@
 // Core application types — canonical source of truth
 // mock-data.ts provides seed data only; all type imports should come from here.
 
+// ---- Product Categories & Units Management ----
+
+export interface ProductCategory {
+  id: string;
+  name: string;
+  createdAt: string;
+}
+
+export interface ProductUnit {
+  id: string;
+  name: string;
+  createdAt: string;
+}
+
 // ---- Product ----
 
-export type ProductCategory = "Vegetable" | "Fruit" | "Leaves" | "Dry Goods" | "Seasoning" | "Dairy" | "Meat" | "Seafood" | "Beverage" | "Packaging" | "Cleaning" | "Ready to Eat" | "Other";
+export type ProductCategory_Legacy = "Vegetable" | "Fruit" | "Leaves" | "Dry Goods" | "Seasoning" | "Dairy" | "Meat" | "Seafood" | "Beverage" | "Packaging" | "Cleaning" | "Ready to Eat" | "Other";
 
-export const PRODUCT_CATEGORIES: ProductCategory[] = [
+export const PRODUCT_CATEGORIES: ProductCategory_Legacy[] = [
   "Vegetable", "Fruit", "Leaves", "Dry Goods", "Seasoning",
   "Dairy", "Meat", "Seafood", "Beverage", "Packaging", "Cleaning", "Ready to Eat", "Other",
 ];
@@ -19,7 +33,7 @@ export interface Product {
   sku: string;
   itemName: string;
   alias: string;
-  category: ProductCategory;
+  category: string; // Changed from ProductCategory_Legacy to string
   unit: string;
   buyPrice: number;
   sellPrice: number;

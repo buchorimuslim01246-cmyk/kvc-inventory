@@ -1,10 +1,13 @@
+import { useState } from "react";
 import AppLayout from "@/components/layout/AppLayout";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Download, Upload, AlertTriangle, RotateCcw } from "lucide-react";
+import { Download, Upload, AlertTriangle, RotateCcw, Settings2, Tags } from "lucide-react";
 import { toast } from "sonner";
 import { useRef } from "react";
 import { resetAllToSeed } from "@/lib/store";
+import ManageCategoriesDialog from "@/components/settings/ManageCategoriesDialog";
+import ManageUnitsDialog from "@/components/settings/ManageUnitsDialog";
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger,
@@ -14,10 +17,13 @@ const STORAGE_PREFIX = "kvc_";
 const STORE_KEYS = [
   "products", "suppliers", "customers", "inboundOrders", "deliveryOrders",
   "opnameSessions", "returns", "transfers", "adjustments", "warehouses",
+  "productCategories", "productUnits",
 ];
 
 export default function Settings() {
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const [categoriesDialogOpen, setCategoriesDialogOpen] = useState(false);
+  const [unitsDialogOpen, setUnitsDialogOpen] = useState(false);
 
   const handleBackup = () => {
     const backup: Record<string, unknown> = {};
@@ -81,6 +87,35 @@ export default function Settings() {
   return (
     <AppLayout>
       <div className="max-w-2xl space-y-6">
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Settings2 className="h-5 w-5" /> Master Data
+            </CardTitle>
+            <CardDescription>
+              Kelola kategori dan unit produk untuk sistem inventaris.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-3">
+            <div className="flex flex-wrap gap-3">
+              <Button 
+                onClick={() => setCategoriesDialogOpen(true)}
+                variant="outline"
+              >
+                <Tags className="h-4 w-4 mr-2" /> 
+                Kelola Kategori
+              </Button>
+              <Button 
+                onClick={() => setUnitsDialogOpen(true)}
+                variant="outline"
+              >
+                <Settings2 className="h-4 w-4 mr-2" /> 
+                Kelola Unit
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
@@ -170,6 +205,15 @@ export default function Settings() {
           </CardContent>
         </Card>
       </div>
+
+      <ManageCategoriesDialog 
+        open={categoriesDialogOpen} 
+        onOpenChange={setCategoriesDialogOpen} 
+      />
+      <ManageUnitsDialog 
+        open={unitsDialogOpen} 
+        onOpenChange={setUnitsDialogOpen} 
+      />
     </AppLayout>
   );
 }
