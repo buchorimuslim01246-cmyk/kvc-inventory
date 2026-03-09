@@ -17,10 +17,13 @@ const STORAGE_PREFIX = "kvc_";
 const STORE_KEYS = [
   "products", "suppliers", "customers", "inboundOrders", "deliveryOrders",
   "opnameSessions", "returns", "transfers", "adjustments", "warehouses",
+  "productCategories", "productUnits",
 ];
 
 export default function Settings() {
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const [categoriesDialogOpen, setCategoriesDialogOpen] = useState(false);
+  const [unitsDialogOpen, setUnitsDialogOpen] = useState(false);
 
   const handleBackup = () => {
     const backup: Record<string, unknown> = {};
