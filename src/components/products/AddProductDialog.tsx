@@ -50,7 +50,7 @@ export default function AddProductDialog({ open, onOpenChange, onAdd }: Props) {
 
     const product: Product = {
       id: `prod-${Date.now()}`,
-      sku: sku.trim() || `IT${String(Date.now()).slice(-5)}`,
+      sku: sku,
       itemName: itemName.trim(),
       alias: alias.trim(),
       category: category as Product["category"],
@@ -62,7 +62,7 @@ export default function AddProductDialog({ open, onOpenChange, onAdd }: Props) {
     };
 
     onAdd(product);
-    setSku(""); setItemName(""); setAlias(""); setCategory(""); setUnit("");
+    setItemName(""); setAlias(""); setCategory(""); setUnit("");
     setBuyPrice(""); setSellPrice("");
     onOpenChange(false);
   };
