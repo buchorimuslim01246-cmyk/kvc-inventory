@@ -1,31 +1,33 @@
-// Core application types - no dependencies on mock data
+// Core application types — canonical source of truth
+// mock-data.ts provides seed data only; all type imports should come from here.
+
+// ---- Product ----
+
+export type ProductCategory = "Vegetable" | "Fruit" | "Leaves" | "Dry Goods" | "Seasoning" | "Dairy" | "Meat" | "Seafood" | "Beverage" | "Packaging" | "Cleaning" | "Ready to Eat" | "Other";
+
+export const PRODUCT_CATEGORIES: ProductCategory[] = [
+  "Vegetable", "Fruit", "Leaves", "Dry Goods", "Seasoning",
+  "Dairy", "Meat", "Seafood", "Beverage", "Packaging", "Cleaning", "Ready to Eat", "Other",
+];
+
+export const UNITS = [
+  "kg", "pack", "pcs", "gallon", "btl", "tin", "dus", "ctn", "ball", "jerigen", "lusin", "box",
+];
 
 export interface Product {
   id: string;
   sku: string;
+  itemName: string;
   alias: string;
-  name: string;
-  itemName: string; // for compatibility
+  category: ProductCategory;
   unit: string;
-  category: string;
   buyPrice: number;
   sellPrice: number;
   stockBalance: number;
-  minStock: number;
-  maxStock: number;
   createdAt: string;
 }
 
-export interface Customer {
-  id: string;
-  name: string;
-  alias: string;
-  pic: string;
-  phone: string;
-  address: string;
-  notes: string; // for compatibility
-  createdAt: string;
-}
+// ---- Supplier ----
 
 export interface Supplier {
   id: string;
@@ -36,14 +38,57 @@ export interface Supplier {
   createdAt: string;
 }
 
+// ---- Customer ----
+
+export interface Customer {
+  id: string;
+  name: string;
+  alias: string;
+  address: string;
+  pic: string;
+  phone: string;
+  notes: string;
+  createdAt: string;
+}
+
+// ---- Inbound ----
+
+export type InboundStatus = "Draft" | "Received" | "Cancelled";
+
+export interface InboundItem {
+  id: string;
+  productId: string;
+  alias: string;
+  sku: string;
+  unit: string;
+  quantity: number;
+  unitCost: number;
+}
+
+export interface InboundOrder {
+  id: string;
+  orderNumber: string;
+  supplierId: string;
+  supplierName: string;
+  status: InboundStatus;
+  items: InboundItem[];
+  notes: string;
+  createdAt: string;
+  receivedAt?: string;
+}
+
+// ---- Delivery Order ----
+
+export type DOStatus = "Draft" | "Menunggu Approval" | "Approved" | "Dikirim" | "Diterima" | "Dibatalkan";
+
 export interface DOItem {
   id: string;
-  sku: string;
+  productId: string;
   alias: string;
+  sku: string;
   unit: string;
   quantity: number;
   sellPrice: number;
-  productId: string; // for compatibility
 }
 
 export interface DeliveryOrder {
@@ -59,91 +104,56 @@ export interface DeliveryOrder {
   deliveredAt?: string;
 }
 
-export interface InboundItem {
-  id: string;
-  sku: string;
-  alias: string;
-  unit: string;
-  quantity: number;
-  buyPrice: number;
-}
+// ---- Stock Opname ----
 
-export interface InboundOrder {
-  id: string;
-  inboundNumber: string;
-  orderNumber: string; // for compatibility  
-  supplierId: string;
-  supplierName: string;
-  status: InboundStatus;
-  items: InboundItem[];
-  notes: string;
-  createdAt: string;
-  receivedAt?: string;
-}
+export type OpnameStatus = "Dalam Proses" | "Menunggu Approval" | "Disetujui" | "Ditolak";
 
 export interface OpnameItem {
   id: string;
-  sku: string;
+  productId: string;
   alias: string;
+  sku: string;
   unit: string;
   systemStock: number;
-  actualStock: number;
-  difference: number;
+  physicalStock: number | null;
 }
 
 export interface OpnameSession {
   id: string;
   sessionNumber: string;
   status: OpnameStatus;
-  items: OpnameItem[];
-  notes: string;
   createdAt: string;
   completedAt?: string;
+  approvedAt?: string;
+  notes: string;
+  items: OpnameItem[];
 }
+
+// ---- Returns (matches return-data.ts) ----
+
+export type ReturnType = "Supplier" | "Customer";
+export type ReturnStatus = "Draft" | "Diproses" | "Selesai" | "Dibatalkan";
 
 export interface ReturnItem {
   id: string;
-  sku: string;
+  productId: string;
   alias: string;
+  sku: string;
   unit: string;
   quantity: number;
-  sellPrice: number;
-  reason: string;
+  unitPrice: number;
 }
 
 export interface ReturnOrder {
   id: string;
   returnNumber: string;
-  customerId: string;
-  customerName: string;
+  type: ReturnType;
+  referenceNumber: string;
+  contactId: string;
+  contactName: string;
   status: ReturnStatus;
+  reason: string;
   items: ReturnItem[];
-  notes: string;
   createdAt: string;
-  processedAt?: string;
+  completedAt?: string;
 }
-
-// Status types
-export type DOStatus = "Draft" | "Menunggu Approval" | "Approved" | "Dikirim" | "Diterima" | "Dibatalkan";
-export type InboundStatus = "Draft" | "Menunggu Konfirmasi" | "Dikonfirmasi" | "Diterima" | "Received" | "Dibatalkan" | "Cancelled";
-export type OpnameStatus = "Draft" | "Berlangsung" | "Selesai" | "Dibatalkan";
-export type ReturnStatus = "Draft" | "Diproses" | "Diterima" | "Ditolak" | "Selesai" | "Dibatalkan";
-
-// Constants
-export const PRODUCT_CATEGORIES = [
-  "Makanan & Minuman",
-  "Kebutuhan Pokok",
-  "Produk Segar",
-  "Frozen Food",
-  "Produk Kering",
-  "Bumbu & Rempah",
-  "Snack & Cemilan",
-  "Peralatan Dapur",
-  "Pembersih",
-  "Lainnya"
-] as const;
-
-export const UNITS = [
-  "pcs", "box", "karton", "kg", "gram", "liter", "ml", 
-  "pack", "lusin", "meter", "roll", "botol", "kaleng", "sachet"
-] as const;
