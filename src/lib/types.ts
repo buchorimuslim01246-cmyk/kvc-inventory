@@ -5,6 +5,7 @@ export interface Product {
   sku: string;
   alias: string;
   name: string;
+  itemName: string; // for compatibility
   unit: string;
   category: string;
   buyPrice: number;
