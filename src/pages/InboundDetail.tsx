@@ -3,7 +3,7 @@ import { useParams, Link } from "react-router-dom";
 import AppLayout from "@/components/layout/AppLayout";
 import { formatRupiah, getInboundTotal, getInboundTotalQty } from "@/lib/calculations";
 import type { InboundOrder, InboundStatus } from "@/lib/types";
-import { useInboundOrders } from "@/lib/store";
+import { useInboundOrders, useProducts } from "@/lib/store";
 import { ArrowLeft, CheckCircle2, XCircle, FileText, AlertTriangle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -22,6 +22,7 @@ const statusConfig: Record<InboundStatus, { label: string; className: string; ic
 export default function InboundDetail() {
   const { id } = useParams<{ id: string }>();
   const [allOrders, setAllOrders] = useInboundOrders();
+  const [products, setProducts] = useProducts();
   const order = allOrders.find((o) => o.id === id);
   const [confirmReceive, setConfirmReceive] = useState(false);
   const [confirmCancel, setConfirmCancel] = useState(false);
@@ -46,7 +47,22 @@ export default function InboundDetail() {
 
   const handleReceive = () => {
     const today = new Date().toISOString().slice(0, 10);
+    
+    // Update inbound order status
     updateOrder({ ...order, status: "Received", receivedAt: today });
+    
+    // Update product stock for each item
+    setProducts(prev => prev.map(product => {
+      const inboundItem = order.items.find(item => item.productId === product.id);
+      if (inboundItem) {
+        return {
+          ...product,
+          stockBalance: product.stockBalance + inboundItem.quantity
+        };
+      }
+      return product;
+    }));
+    
     const stockChanges = order.items.map((item) => `+${item.quantity} ${item.alias} (${item.unit})`);
     toast({
       title: "✅ Barang Diterima",
