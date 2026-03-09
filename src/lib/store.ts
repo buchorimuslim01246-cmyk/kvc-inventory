@@ -22,6 +22,28 @@ const seeds: Record<StoreKey, unknown[]> = {
   transfers: mockTransfers,
   adjustments: mockAdjustments,
   warehouses: mockWarehouses,
+  productCategories: [
+    { id: "cat-1", name: "Vegetable", createdAt: "2024-01-01" },
+    { id: "cat-2", name: "Fruit", createdAt: "2024-01-01" },
+    { id: "cat-3", name: "Leaves", createdAt: "2024-01-01" },
+    { id: "cat-4", name: "Dry Goods", createdAt: "2024-01-01" },
+    { id: "cat-5", name: "Seasoning", createdAt: "2024-01-01" },
+    { id: "cat-6", name: "Dairy", createdAt: "2024-01-01" },
+    { id: "cat-7", name: "Meat", createdAt: "2024-01-01" },
+    { id: "cat-8", name: "Seafood", createdAt: "2024-01-01" },
+    { id: "cat-9", name: "Beverage", createdAt: "2024-01-01" },
+    { id: "cat-10", name: "Other", createdAt: "2024-01-01" },
+  ],
+  productUnits: [
+    { id: "unit-1", name: "kg", createdAt: "2024-01-01" },
+    { id: "unit-2", name: "pack", createdAt: "2024-01-01" },
+    { id: "unit-3", name: "pcs", createdAt: "2024-01-01" },
+    { id: "unit-4", name: "gallon", createdAt: "2024-01-01" },
+    { id: "unit-5", name: "btl", createdAt: "2024-01-01" },
+    { id: "unit-6", name: "tin", createdAt: "2024-01-01" },
+    { id: "unit-7", name: "dus", createdAt: "2024-01-01" },
+    { id: "unit-8", name: "ctn", createdAt: "2024-01-01" },
+  ],
 };
 
 // In-memory cache to avoid repeated JSON.parse
