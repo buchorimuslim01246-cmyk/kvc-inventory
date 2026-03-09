@@ -54,7 +54,7 @@ export default function AddProductDialog({ open, onOpenChange, onAdd }: Props) {
       sku: sku,
       itemName: itemName.trim(),
       alias: alias.trim(),
-      category: category as Product["category"],
+      category: category,
       unit,
       buyPrice: parseInt(buyPrice) || 0,
       sellPrice: parseInt(sellPrice) || 0,
