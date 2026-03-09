@@ -13,19 +13,31 @@ import {
   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { toast } from "sonner";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 export default function Products() {
   const [search, setSearch] = useState("");
+  const [filterStock, setFilterStock] = useState("all");
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editProduct, setEditProduct] = useState<Product | null>(null);
   const [products, setProducts] = useProducts();
 
-  const filtered = products.filter(
-    (p) =>
+  const filtered = products.filter((p) => {
+    const matchesSearch =
       p.alias.toLowerCase().includes(search.toLowerCase()) ||
       p.sku.toLowerCase().includes(search.toLowerCase()) ||
-      p.category.toLowerCase().includes(search.toLowerCase())
-  );
+      p.category.toLowerCase().includes(search.toLowerCase());
+    
+    const matchesStock = filterStock === "all" || (filterStock === "out" && p.stockBalance === 0);
+    
+    return matchesSearch && matchesStock;
+  });
 
   const handleSave = (product: Product) => {
     if (editProduct) {
@@ -67,14 +79,26 @@ export default function Products() {
           </Button>
         </div>
 
-        <div className="relative max-w-sm">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-          <Input
-            placeholder="Cari alias, SKU, atau kategori..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="pl-9"
-          />
+        <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center">
+          <div className="relative max-w-sm w-full">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+            <Input
+              placeholder="Cari alias, SKU, atau kategori..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className="pl-9"
+            />
+          </div>
+          
+          <Select value={filterStock} onValueChange={setFilterStock}>
+            <SelectTrigger className="w-[180px]">
+              <SelectValue placeholder="Filter Stok" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">Semua Stok</SelectItem>
+              <SelectItem value="out">Stok Habis</SelectItem>
+            </SelectContent>
+          </Select>
         </div>
 
         <div className="bg-card rounded-xl border border-border/60 shadow-sm overflow-hidden">
