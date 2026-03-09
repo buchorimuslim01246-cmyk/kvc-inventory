@@ -77,7 +77,7 @@ export default function AddProductDialog({ open, onOpenChange, onAdd }: Props) {
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
               <Label>SKU</Label>
-              <Input placeholder="IT00001" value={sku} onChange={(e) => setSku(e.target.value)} className="font-mono" />
+              <Input placeholder="IT00001" value={sku} readOnly className="font-mono bg-muted/50" />
             </div>
             <div className="space-y-2">
               <Label>Alias / Nama Singkat *</Label>
