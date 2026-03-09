@@ -1,8 +1,9 @@
 import { useSyncExternalStore, useCallback } from "react";
-import { mockProducts, mockSuppliers, mockCustomers, mockInboundOrders, mockDeliveryOrders, mockOpnameSessions, type Product, type Supplier, type Customer, type InboundOrder, type DeliveryOrder, type OpnameSession } from "./mock-data";
-import { mockReturns, type ReturnOrder } from "./return-data";
-import { mockTransfers, mockAdjustments, type StockTransfer, type StockAdjustment } from "./transfer-data";
-import { mockWarehouses, type Warehouse } from "./warehouse-data";
+import { mockProducts, mockSuppliers, mockCustomers, mockInboundOrders, mockDeliveryOrders, mockOpnameSessions } from "./mock-data";
+import { mockReturns } from "./return-data";
+import { mockTransfers, mockAdjustments } from "./transfer-data";
+import { mockWarehouses } from "./warehouse-data";
+import type { Product, Supplier, Customer, InboundOrder, DeliveryOrder, OpnameSession, ReturnOrder } from "./types";
 
 // ---- Generic localStorage store with event-based reactivity ----
 
