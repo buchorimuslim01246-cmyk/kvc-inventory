@@ -1,13 +1,8 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import AppLayout from "@/components/layout/AppLayout";
-import {
-  formatRupiah,
-  getInboundTotal,
-  getInboundTotalQty,
-  type InboundOrder,
-  type InboundStatus,
-} from "@/lib/mock-data";
+import { formatRupiah, getInboundTotal, getInboundTotalQty } from "@/lib/calculations";
+import type { InboundOrder, InboundStatus } from "@/lib/types";
 import { useInboundOrders } from "@/lib/store";
 import { Plus, Search, ClipboardList, ChevronRight, Truck, CheckCircle2, XCircle, FileText } from "lucide-react";
 import { Input } from "@/components/ui/input";
