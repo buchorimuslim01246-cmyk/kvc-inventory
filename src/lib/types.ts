@@ -71,6 +71,7 @@ export interface InboundItem {
 export interface InboundOrder {
   id: string;
   inboundNumber: string;
+  orderNumber: string; // for compatibility  
   supplierId: string;
   supplierName: string;
   status: InboundStatus;
