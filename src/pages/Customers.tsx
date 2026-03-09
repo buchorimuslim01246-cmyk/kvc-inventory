@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import AppLayout from "@/components/layout/AppLayout";
-import { type Customer } from "@/lib/mock-data";
+import type { Customer } from "@/lib/types";
 import { useCustomers, useDeliveryOrders } from "@/lib/store";
 import { Plus, Search, Building2, ChevronRight, Phone } from "lucide-react";
 import { Input } from "@/components/ui/input";

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import AppLayout from "@/components/layout/AppLayout";
-import { formatRupiah, getMargin, type Product } from "@/lib/mock-data";
+import { formatRupiah, getMargin } from "@/lib/calculations";
+import type { Product } from "@/lib/types";
 import { useProducts } from "@/lib/store";
 import { Plus, Search, Package } from "lucide-react";
 import { Input } from "@/components/ui/input";

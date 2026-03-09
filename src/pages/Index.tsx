@@ -1,7 +1,7 @@
 import AppLayout from "@/components/layout/AppLayout";
 import StatsCard from "@/components/dashboard/StatsCard";
 import LowStockTable from "@/components/dashboard/LowStockTable";
-import { formatRupiah } from "@/lib/mock-data";
+import { formatRupiah } from "@/lib/calculations";
 import { useProducts } from "@/lib/store";
 import { Package, Layers, AlertTriangle, Wallet } from "lucide-react";
 

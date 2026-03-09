@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import AppLayout from "@/components/layout/AppLayout";
-import { type Supplier } from "@/lib/mock-data";
+import type { Supplier } from "@/lib/types";
 import { useSuppliers, useInboundOrders } from "@/lib/store";
 import { Plus, Search, Users, Phone, MapPin } from "lucide-react";
 import { Input } from "@/components/ui/input";

@@ -16,7 +16,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { PRODUCT_CATEGORIES, UNITS, type Product } from "@/lib/mock-data";
+import { PRODUCT_CATEGORIES, UNITS } from "@/lib/types";
+import type { Product } from "@/lib/types";
 
 interface Props {
   open: boolean;

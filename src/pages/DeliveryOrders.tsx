@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import AppLayout from "@/components/layout/AppLayout";
-import { formatRupiah, getDOTotal, getDOTotalQty, type DeliveryOrder, type DOStatus } from "@/lib/mock-data";
+import { formatRupiah, getDOTotal, getDOTotalQty } from "@/lib/calculations";
+import type { DeliveryOrder, DOStatus } from "@/lib/types";
 import { useDeliveryOrders } from "@/lib/store";
 import { Plus, Search, Truck, ChevronRight, FileText, CheckCircle2, XCircle, Send } from "lucide-react";
 import { Input } from "@/components/ui/input";
