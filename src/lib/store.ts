@@ -3,11 +3,11 @@ import { mockProducts, mockSuppliers, mockCustomers, mockInboundOrders, mockDeli
 import { mockReturns } from "./return-data";
 import { mockTransfers, mockAdjustments } from "./transfer-data";
 import { mockWarehouses } from "./warehouse-data";
-import type { Product, Supplier, Customer, InboundOrder, DeliveryOrder, OpnameSession, ReturnOrder } from "./types";
+import type { Product, Supplier, Customer, InboundOrder, DeliveryOrder, OpnameSession, ReturnOrder, ProductCategory, ProductUnit } from "./types";
 
 // ---- Generic localStorage store with event-based reactivity ----
 
-type StoreKey = "products" | "suppliers" | "customers" | "inboundOrders" | "deliveryOrders" | "opnameSessions" | "returns" | "transfers" | "adjustments" | "warehouses";
+type StoreKey = "products" | "suppliers" | "customers" | "inboundOrders" | "deliveryOrders" | "opnameSessions" | "returns" | "transfers" | "adjustments" | "warehouses" | "productCategories" | "productUnits";
 
 const STORAGE_PREFIX = "kvc_";
 
