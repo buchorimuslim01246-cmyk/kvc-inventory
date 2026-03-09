@@ -90,6 +90,35 @@ export default function Settings() {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
+              <Settings2 className="h-5 w-5" /> Master Data
+            </CardTitle>
+            <CardDescription>
+              Kelola kategori dan unit produk untuk sistem inventaris.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-3">
+            <div className="flex flex-wrap gap-3">
+              <Button 
+                onClick={() => setCategoriesDialogOpen(true)}
+                variant="outline"
+              >
+                <Tags className="h-4 w-4 mr-2" /> 
+                Kelola Kategori
+              </Button>
+              <Button 
+                onClick={() => setUnitsDialogOpen(true)}
+                variant="outline"
+              >
+                <Settings2 className="h-4 w-4 mr-2" /> 
+                Kelola Unit
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
               <Download className="h-5 w-5" /> Backup Data
             </CardTitle>
             <CardDescription>
