@@ -22,6 +22,7 @@ const statusConfig: Record<InboundStatus, { label: string; className: string; ic
 export default function InboundDetail() {
   const { id } = useParams<{ id: string }>();
   const [allOrders, setAllOrders] = useInboundOrders();
+  const [products, setProducts] = useProducts();
   const order = allOrders.find((o) => o.id === id);
   const [confirmReceive, setConfirmReceive] = useState(false);
   const [confirmCancel, setConfirmCancel] = useState(false);
