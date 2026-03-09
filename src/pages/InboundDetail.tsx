@@ -47,7 +47,22 @@ export default function InboundDetail() {
 
   const handleReceive = () => {
     const today = new Date().toISOString().slice(0, 10);
+    
+    // Update inbound order status
     updateOrder({ ...order, status: "Received", receivedAt: today });
+    
+    // Update product stock for each item
+    setProducts(prev => prev.map(product => {
+      const inboundItem = order.items.find(item => item.productId === product.id);
+      if (inboundItem) {
+        return {
+          ...product,
+          stockBalance: product.stockBalance + inboundItem.quantity
+        };
+      }
+      return product;
+    }));
+    
     const stockChanges = order.items.map((item) => `+${item.quantity} ${item.alias} (${item.unit})`);
     toast({
       title: "✅ Barang Diterima",
