@@ -23,6 +23,7 @@ export interface Customer {
   pic: string;
   phone: string;
   address: string;
+  notes: string; // for compatibility
   createdAt: string;
 }
 
