@@ -133,6 +133,6 @@ export function getInboundOrders() { return read<InboundOrder>("inboundOrders");
 export function getDeliveryOrders() { return read<DeliveryOrder>("deliveryOrders"); }
 export function getOpnameSessions() { return read<OpnameSession>("opnameSessions"); }
 export function getReturns() { return read<ReturnOrder>("returns"); }
-export function getTransfers() { return read<StockTransfer>("transfers"); }
-export function getAdjustments() { return read<StockAdjustment>("adjustments"); }
-export function getWarehouses() { return read<Warehouse>("warehouses"); }
+export function getTransfers() { return read<any>("transfers"); }
+export function getAdjustments() { return read<any>("adjustments"); }
+export function getWarehouses() { return read<any>("warehouses"); }

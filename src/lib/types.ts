@@ -125,9 +125,9 @@ export interface ReturnOrder {
 
 // Status types
 export type DOStatus = "Draft" | "Menunggu Approval" | "Approved" | "Dikirim" | "Diterima" | "Dibatalkan";
-export type InboundStatus = "Draft" | "Menunggu Konfirmasi" | "Dikonfirmasi" | "Diterima" | "Dibatalkan";
+export type InboundStatus = "Draft" | "Menunggu Konfirmasi" | "Dikonfirmasi" | "Diterima" | "Received" | "Dibatalkan" | "Cancelled";
 export type OpnameStatus = "Draft" | "Berlangsung" | "Selesai" | "Dibatalkan";
-export type ReturnStatus = "Draft" | "Diproses" | "Diterima" | "Ditolak" | "Selesai";
+export type ReturnStatus = "Draft" | "Diproses" | "Diterima" | "Ditolak" | "Selesai" | "Dibatalkan";
 
 // Constants
 export const PRODUCT_CATEGORIES = [
