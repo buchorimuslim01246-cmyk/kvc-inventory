@@ -120,9 +120,9 @@ export function useInboundOrders() { return useStore<InboundOrder>("inboundOrder
 export function useDeliveryOrders() { return useStore<DeliveryOrder>("deliveryOrders"); }
 export function useOpnameSessions() { return useStore<OpnameSession>("opnameSessions"); }
 export function useReturns() { return useStore<ReturnOrder>("returns"); }
-export function useTransfers() { return useStore<StockTransfer>("transfers"); }
-export function useAdjustments() { return useStore<StockAdjustment>("adjustments"); }
-export function useWarehouses() { return useStore<Warehouse>("warehouses"); }
+export function useTransfers() { return useStore<any>("transfers"); }
+export function useAdjustments() { return useStore<any>("adjustments"); }
+export function useWarehouses() { return useStore<any>("warehouses"); }
 
 // ---- Read-only (non-hook) getters for use outside React ----
 
