@@ -205,6 +205,15 @@ export default function Settings() {
           </CardContent>
         </Card>
       </div>
+
+      <ManageCategoriesDialog 
+        open={categoriesDialogOpen} 
+        onOpenChange={setCategoriesDialogOpen} 
+      />
+      <ManageUnitsDialog 
+        open={unitsDialogOpen} 
+        onOpenChange={setUnitsDialogOpen} 
+      />
     </AppLayout>
   );
 }
